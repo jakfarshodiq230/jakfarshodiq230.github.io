@@ -6,6 +6,15 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan
 
 ---
 
+## [1.4.6] — 2026-12-04
+
+### Diubah (Changed)
+- **Perataan Teks Rata Kanan-Kiri (`text-justify`)**:
+  - Menerapkan `text-justify` pada seluruh teks keterangan/deskripsi (Profil Personal, poin Pengalaman Kerja, deskripsi Proyek Mandiri, dan `extraSections`) di tampilan website (`src/components/PortfolioClient.tsx`).
+  - Menambahkan helper `drawJustifiedLine` pada generator PDF ATS (`src/lib/generateAtsPdf.ts`) agar paragraf dan poin deskripsi pada file PDF yang diunduh juga rapi rata kanan-kiri sesuai format CV ATS.
+
+---
+
 ## [1.4.5] — 2026-12-04
 
 ### Ditambahkan (Added)

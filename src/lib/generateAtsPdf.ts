@@ -56,22 +56,57 @@ export async function downloadAtsCvPdf(locale: Locale): Promise<void> {
     y += 4.8;
   };
 
+  const drawJustifiedLine = (
+    line: string,
+    x: number,
+    maxWidth: number,
+    isLastLine: boolean
+  ) => {
+    const trimmed = line.trim();
+    if (isLastLine || !trimmed.includes(" ")) {
+      doc.text(trimmed, x, y);
+      return;
+    }
+    const words = trimmed.split(/\s+/);
+    if (words.length <= 1) {
+      doc.text(trimmed, x, y);
+      return;
+    }
+    const wordsWidth = words.reduce((sum, w) => sum + doc.getTextWidth(w), 0);
+    const gap = (maxWidth - wordsWidth) / (words.length - 1);
+    // Avoid unnatural stretched gaps on very short lines
+    if (gap <= 0 || gap > 6) {
+      doc.text(trimmed, x, y);
+      return;
+    }
+    let cursorX = x;
+    for (const word of words) {
+      doc.text(word, cursorX, y);
+      cursorX += doc.getTextWidth(word) + gap;
+    }
+  };
+
   const drawWrappedText = (
     text: string,
     x: number,
     maxWidth: number,
     style: "normal" | "bold" | "italic" = "normal",
     size = 10.5,
-    extraGap = 1.2
+    extraGap = 1.2,
+    justify = true
   ) => {
     doc.setFont("times", style);
     doc.setFontSize(size);
     const lines = doc.splitTextToSize(text, maxWidth) as string[];
-    for (const line of lines) {
+    lines.forEach((line, i) => {
       ensureSpace(lineHeight);
-      doc.text(line, x, y);
+      if (justify) {
+        drawJustifiedLine(line, x, maxWidth, i === lines.length - 1);
+      } else {
+        doc.text(line, x, y);
+      }
       y += lineHeight;
-    }
+    });
     y += extraGap;
   };
 
@@ -95,11 +130,11 @@ export async function downloadAtsCvPdf(locale: Locale): Promise<void> {
     doc.text(bulletChar, bulletX, y);
 
     if (!label) {
-      for (const line of lines) {
+      lines.forEach((line, i) => {
         ensureSpace(lineHeight);
-        doc.text(line, textX, y);
+        drawJustifiedLine(line, textX, maxWidth, i === lines.length - 1);
         y += lineHeight;
-      }
+      });
       y += 0.8;
       return;
     }
@@ -125,40 +160,47 @@ export async function downloadAtsCvPdf(locale: Locale): Promise<void> {
         }
       }
 
+      const restText = words.slice(idx).join(" ");
+      const hasMoreLines = restText.length > 0;
+
       ensureSpace(lineHeight);
       doc.setFont("times", "bold");
       doc.text(prefix, textX, y);
       if (firstLineBody) {
         doc.setFont("times", "normal");
-        doc.text(firstLineBody, textX + labelWidth, y);
+        drawJustifiedLine(
+          firstLineBody,
+          textX + labelWidth,
+          firstLineRemaining,
+          !hasMoreLines
+        );
       }
       y += lineHeight;
 
-      const restText = words.slice(idx).join(" ");
-      if (restText) {
+      if (hasMoreLines) {
         const restLines = doc.splitTextToSize(restText, maxWidth) as string[];
         doc.setFont("times", "normal");
-        for (const line of restLines) {
+        restLines.forEach((line, i) => {
           ensureSpace(lineHeight);
-          doc.text(line, textX, y);
+          drawJustifiedLine(line, textX, maxWidth, i === restLines.length - 1);
           y += lineHeight;
-        }
+        });
       }
     } else {
-      // Multi-line bold label followed by normal description
+      // Multi-line bold label followed by normal justified description
       doc.setFont("times", "bold");
-      for (const lLine of labelLines) {
+      labelLines.forEach((lLine, i) => {
         ensureSpace(lineHeight);
-        doc.text(lLine, textX, y);
+        drawJustifiedLine(lLine, textX, maxWidth, i === labelLines.length - 1);
         y += lineHeight;
-      }
+      });
       doc.setFont("times", "normal");
       const bodyLines = doc.splitTextToSize(body, maxWidth) as string[];
-      for (const bLine of bodyLines) {
+      bodyLines.forEach((bLine, i) => {
         ensureSpace(lineHeight);
-        doc.text(bLine, textX, y);
+        drawJustifiedLine(bLine, textX, maxWidth, i === bodyLines.length - 1);
         y += lineHeight;
-      }
+      });
     }
     y += 0.8;
   };

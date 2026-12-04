@@ -204,7 +204,7 @@ export default function PortfolioClient() {
                     {profile.role[locale]}
                   </p>
 
-                  <p className="mt-5 text-[15px] leading-[1.78] text-slate-600 dark:text-slate-300">
+                  <p className="mt-5 text-justify text-[15px] leading-[1.78] text-slate-600 dark:text-slate-300">
                     {profile.summary[locale]}
                   </p>
                 </div>
@@ -416,7 +416,7 @@ export default function PortfolioClient() {
                         {exp.highlights.map((item) => (
                           <li key={item.title.en} className="flex gap-2.5">
                             <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300 dark:bg-slate-600" />
-                            <div>
+                            <div className="text-justify">
                               <span className="font-semibold text-slate-900 dark:text-slate-100">
                                 {item.title[locale]}:
                               </span>{" "}
@@ -513,7 +513,7 @@ export default function PortfolioClient() {
                     <h3 className="mt-2 text-base font-bold tracking-tight text-slate-950 sm:text-[17px] dark:text-white">
                       {project.title[locale]}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-[1.7] text-slate-600 dark:text-slate-300">
+                    <p className="mt-2.5 text-justify text-sm leading-[1.7] text-slate-600 dark:text-slate-300">
                       {project.summary[locale]}
                     </p>
                   </div>
@@ -632,13 +632,13 @@ export default function PortfolioClient() {
 
               <div className="surface-card p-6 sm:p-7">
                 {sec.format === "paragraph" && (
-                  <p className="text-sm leading-[1.75] text-slate-600 dark:text-slate-300">
+                  <p className="text-justify text-sm leading-[1.75] text-slate-600 dark:text-slate-300">
                     {sec.content[locale]}
                   </p>
                 )}
 
                 {sec.format === "bullets" && (
-                  <ul className="space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  <ul className="space-y-2 text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     {sec.items.map((item, idx) => (
                       <li key={idx} className="flex gap-2.5">
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-700 dark:bg-blue-400" />
@@ -690,12 +690,12 @@ export default function PortfolioClient() {
                           )}
                         </div>
                         {entry.description && (
-                          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                          <p className="mt-2 text-justify text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                             {entry.description[locale]}
                           </p>
                         )}
                         {entry.bullets && entry.bullets.length > 0 && (
-                          <ul className="mt-2.5 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+                          <ul className="mt-2.5 space-y-1.5 text-justify text-sm text-slate-600 dark:text-slate-300">
                             {entry.bullets.map((b, bIdx) => (
                               <li key={bIdx} className="flex gap-2.5">
                                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300 dark:bg-slate-600" />
