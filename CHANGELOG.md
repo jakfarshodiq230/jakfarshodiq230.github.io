@@ -6,6 +6,13 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan
 
 ---
 
+## [1.4.8] — 2026-12-04
+
+### Diubah (Changed)
+- **Menghilangkan Label `Repo Privat` pada Kartu Proyek**: Kartu proyek kini cukup menampilkan kategori, judul, keterangan, dan daftar teknologi yang digunakan tanpa menampilkan badge `Repo Privat / Private Repo` (`src/components/PortfolioClient.tsx`).
+
+---
+
 ## [1.4.7] — 2026-12-04
 
 ### Diubah (Changed)
