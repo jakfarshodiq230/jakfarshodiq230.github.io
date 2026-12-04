@@ -35,33 +35,54 @@ export default function Navbar({
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    let rafId = 0;
 
-  useEffect(() => {
-    const sections = navLinks
-      .map((l) => document.getElementById(l.id))
-      .filter((el): el is HTMLElement => el !== null);
+    const updateActiveSection = () => {
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 10);
 
-    if (!sections.length) return;
+      // If near the bottom of the document, highlight the last nav item (contact)
+      const reachedBottom =
+        window.innerHeight + scrollY >=
+        document.documentElement.scrollHeight - 48;
+      if (reachedBottom) {
+        setActiveSection(navLinks[navLinks.length - 1].id);
+        return;
+      }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+      // Reading anchor line just below the sticky 64px navbar
+      const anchorOffset = 150;
+      let current = navLinks[0].id;
+
+      for (const link of navLinks) {
+        const el = document.getElementById(link.id);
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + scrollY;
+        if (scrollY + anchorOffset >= top) {
+          current = link.id;
         }
-      },
-      { rootMargin: "-20% 0px -60% 0px", threshold: [0.1, 0.25, 0.5] }
-    );
+      }
 
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
+      setActiveSection(current);
+    };
+
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateActiveSection();
+      });
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (
@@ -99,6 +120,7 @@ export default function Navbar({
               <a
                 key={item.href}
                 href={item.href}
+                onClick={() => setActiveSection(item.id)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
                   isActive
                     ? "bg-[#0F172A] text-white shadow-2xs dark:bg-white dark:text-[#0B0F17]"
@@ -200,7 +222,10 @@ export default function Navbar({
               <a
                 key={item.href}
                 href={item.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={() => {
+                  setActiveSection(item.id);
+                  setMobileOpen(false);
+                }}
                 className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   activeSection === item.id
                     ? "bg-slate-100 text-slate-950 dark:bg-white/[0.08] dark:text-white"

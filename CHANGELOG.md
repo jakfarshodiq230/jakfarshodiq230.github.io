@@ -6,6 +6,13 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan
 
 ---
 
+## [1.5.1] — 2026-12-04
+
+### Diperbaiki (Fixed)
+- **Scroll-Spy Menu Aktif Navbar (`src/components/Navbar.tsx`)**: Mengganti `IntersectionObserver` (yang tidak memicu pada section panjang seperti *Pengalaman* & *Proyek* karena rasio terlihat < 10%) menjadi kalkulasi posisi scroll berbasis `requestAnimationFrame` + deteksi dasar halaman untuk `#contact`, sehingga indikator menu aktif selalu berpindah akurat mengikuti section yang sedang dilihat.
+
+---
+
 ## [1.5.0] — 2026-12-04
 
 ### Ditambahkan (Added)
