@@ -29,18 +29,18 @@ export default function Navbar({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="no-print sticky top-0 z-50 border-b border-slate-200/80 bg-slate-50/80 backdrop-blur-xl transition-colors dark:border-slate-800/80 dark:bg-[#080d16]/80">
+    <header className="no-print sticky top-0 z-50 border-b border-slate-200/90 bg-white/85 backdrop-blur-xl transition-colors dark:border-slate-800/90 dark:bg-[#0F172A]/85">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Monogram */}
         <a
           href="#top"
           className="group flex items-center gap-2.5 focus:outline-none"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 font-mono text-sm font-bold text-slate-950 shadow-sm shadow-emerald-500/20 transition-transform group-hover:scale-105">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1E3A8A] font-mono text-sm font-bold text-white shadow-xs transition-transform group-hover:scale-105 dark:bg-sky-500/20 dark:text-sky-300 dark:ring-1 dark:ring-sky-400/30">
             {profile.monogram}
           </span>
           <div className="hidden sm:block">
-            <p className="text-sm font-bold tracking-tight text-slate-900 dark:text-white">
+            <p className="text-sm font-bold tracking-tight text-slate-900 dark:text-slate-100">
               {profile.name}
             </p>
             <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
@@ -55,7 +55,7 @@ export default function Navbar({
             <a
               key={item.href}
               href={item.href}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white"
             >
               {uiCopy.nav[item.key][locale]}
             </a>
@@ -66,7 +66,7 @@ export default function Navbar({
         <div className="flex items-center gap-2">
           {/* Language Switcher */}
           <div
-            className="flex items-center rounded-lg border border-slate-200 bg-white/80 p-0.5 text-xs font-semibold dark:border-slate-800 dark:bg-slate-900/90"
+            className="flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold dark:border-slate-700/80 dark:bg-slate-800/80"
             role="group"
             aria-label="Language switcher"
           >
@@ -75,7 +75,7 @@ export default function Navbar({
               onClick={() => onToggleLocale("id")}
               className={`cursor-pointer rounded-md px-2 py-1 font-mono transition-colors ${
                 locale === "id"
-                  ? "bg-emerald-500 text-slate-950 shadow-xs"
+                  ? "bg-blue-700 text-white shadow-xs dark:bg-sky-500 dark:text-slate-950"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
               aria-pressed={locale === "id"}
@@ -87,7 +87,7 @@ export default function Navbar({
               onClick={() => onToggleLocale("en")}
               className={`cursor-pointer rounded-md px-2 py-1 font-mono transition-colors ${
                 locale === "en"
-                  ? "bg-emerald-500 text-slate-950 shadow-xs"
+                  ? "bg-blue-700 text-white shadow-xs dark:bg-sky-500 dark:text-slate-950"
                   : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
               aria-pressed={locale === "en"}
@@ -100,7 +100,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={onToggleTheme}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white/80 text-slate-700 transition-colors hover:border-emerald-500/50 hover:text-emerald-600 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300 dark:hover:border-emerald-400/50 dark:hover:text-emerald-400"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-blue-300 hover:text-blue-700 dark:border-slate-700/80 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:border-sky-400/50 dark:hover:text-sky-300"
             aria-label={
               theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
             }
@@ -119,7 +119,7 @@ export default function Navbar({
           <a
             href={profile.cvPdfPath}
             download="Jakfar_Shodiq_CV_ATS.pdf"
-            className="hidden items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition-all hover:bg-emerald-600 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400 sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white transition-all hover:bg-blue-800 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 sm:inline-flex"
           >
             <Download className="h-3.5 w-3.5" />
             {uiCopy.nav.downloadCv[locale]}
@@ -129,7 +129,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white/80 text-slate-700 md:hidden dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 md:hidden dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
@@ -144,7 +144,7 @@ export default function Navbar({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden dark:border-slate-800 dark:bg-[#0b1220]">
+        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden dark:border-slate-800 dark:bg-[#162033]">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {navLinks.map((item) => (
               <a
@@ -160,7 +160,7 @@ export default function Navbar({
               href={profile.cvPdfPath}
               download="Jakfar_Shodiq_CV_ATS.pdf"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white dark:bg-sky-500 dark:text-slate-950"
             >
               <Download className="h-4 w-4" />
               {uiCopy.hero.primaryCta[locale]}

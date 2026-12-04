@@ -23,7 +23,6 @@ import {
   Sparkles,
   Wrench,
 } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import {
   certifications,
   experiences,
@@ -37,9 +36,10 @@ import {
 } from "@/data/cv";
 import Navbar from "./Navbar";
 import HeroSection from "./HeroSection";
+import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 
 function SkillIcon({ icon }: { icon: SkillGroup["icon"] }) {
-  const cls = "h-5 w-5 text-emerald-600 dark:text-emerald-400";
+  const cls = "h-5 w-5 text-blue-700 dark:text-sky-400";
   switch (icon) {
     case "code":
       return <Code2 className={cls} />;
@@ -67,10 +67,10 @@ function SectionHeading({
 }) {
   return (
     <div className="max-w-2xl">
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-medium text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 font-mono text-xs font-medium text-blue-800 dark:border-sky-500/25 dark:bg-sky-500/10 dark:text-sky-300">
         {badge}
       </span>
-      <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+      <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
         {title}
       </h2>
       {subtitle && (
@@ -92,19 +92,19 @@ const projectCategories: ProjectCategory[] = [
 
 export default function PortfolioClient() {
   const [locale, setLocale] = useState<Locale>("id");
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("all");
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
     try {
       const savedTheme = localStorage.getItem("cv-theme");
-      if (savedTheme === "light" || savedTheme === "dark") {
+      if (savedTheme === "dark" || savedTheme === "light") {
         setTheme(savedTheme);
         document.documentElement.classList.toggle("dark", savedTheme === "dark");
       } else {
-        setTheme("dark");
-        document.documentElement.classList.add("dark");
+        setTheme("light");
+        document.documentElement.classList.remove("dark");
       }
 
       const savedLocale = localStorage.getItem("cv-locale");
@@ -154,7 +154,7 @@ export default function PortfolioClient() {
       : projects.filter((p) => p.category === activeCategory);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-[#080d16] dark:text-slate-100">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#1E293B] transition-colors duration-200 dark:bg-[#0F172A] dark:text-[#E2E8F0]">
       <Navbar
         locale={locale}
         onToggleLocale={handleToggleLocale}
@@ -175,23 +175,23 @@ export default function PortfolioClient() {
 
             <div className="mt-8 grid gap-6 lg:grid-cols-12">
               {/* Personal Profile */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 lg:col-span-7 dark:border-slate-800 dark:bg-[#0d1424]/80">
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8 lg:col-span-7 dark:border-slate-700/80 dark:bg-[#162033]">
                 <p className="text-base leading-relaxed text-slate-700 dark:text-slate-300">
                   {profile.summary[locale]}
                 </p>
 
-                <div className="mt-7 border-t border-slate-200 pt-6 dark:border-slate-800">
+                <div className="mt-7 border-t border-slate-200 pt-6 dark:border-slate-700/80">
                   <h3 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-                    <Sparkles className="h-4 w-4 text-emerald-500" />
+                    <Sparkles className="h-4 w-4 text-blue-700 dark:text-sky-400" />
                     {uiCopy.sections.competenciesTitle[locale]}
                   </h3>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {profile.coreCompetencies.map((item) => (
                       <span
                         key={item.en}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-200"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200"
                       >
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-blue-700 dark:text-sky-400" />
                         {item[locale]}
                       </span>
                     ))}
@@ -200,17 +200,17 @@ export default function PortfolioClient() {
               </div>
 
               {/* Education Card */}
-              <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 lg:col-span-5 dark:border-slate-800 dark:bg-[#0d1424]/80">
+              <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs sm:p-8 lg:col-span-5 dark:border-slate-700/80 dark:bg-[#162033]">
                 <div>
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:bg-emerald-400/10 dark:text-emerald-400">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-sky-500/15 dark:text-sky-400">
                       <GraduationCap className="h-6 w-6" />
                     </div>
                     <div>
-                      <p className="font-mono text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                      <p className="font-mono text-xs font-medium text-blue-700 dark:text-sky-400">
                         {uiCopy.sections.educationTitle[locale]}
                       </p>
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50">
                         {profile.education.degree[locale]}
                       </h3>
                     </div>
@@ -230,11 +230,13 @@ export default function PortfolioClient() {
                   </div>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-3 dark:border-emerald-400/20 dark:bg-emerald-400/5">
-                  <span className="text-xs font-semibold tracking-wider text-slate-600 uppercase dark:text-slate-400">
-                    {locale === "id" ? "Indeks Prestasi Kumulatif" : "Cumulative GPA"}
+                <div className="mt-6 flex items-center justify-between rounded-xl border border-blue-200/80 bg-blue-50/70 px-4 py-3 dark:border-sky-500/20 dark:bg-sky-500/10">
+                  <span className="text-xs font-semibold tracking-wider text-slate-600 uppercase dark:text-slate-300">
+                    {locale === "id"
+                      ? "Indeks Prestasi Kumulatif"
+                      : "Cumulative GPA"}
                   </span>
-                  <span className="font-mono text-lg font-bold text-emerald-700 dark:text-emerald-300">
+                  <span className="font-mono text-lg font-bold text-blue-800 dark:text-sky-300">
                     {profile.education.gpa}
                   </span>
                 </div>
@@ -246,7 +248,7 @@ export default function PortfolioClient() {
         {/* TECHNICAL SKILLS */}
         <section
           id="skills"
-          className="border-y border-slate-200/80 bg-slate-100/60 py-16 sm:py-24 dark:border-slate-800/80 dark:bg-[#0b111e]/70"
+          className="border-y border-slate-200/90 bg-slate-100/70 py-16 sm:py-24 dark:border-slate-800/90 dark:bg-[#111b2e]"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <SectionHeading
@@ -259,13 +261,13 @@ export default function PortfolioClient() {
               {skillGroups.map((group) => (
                 <div
                   key={group.id}
-                  className="group rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-md dark:border-slate-800 dark:bg-[#0d1424]/90 dark:hover:border-emerald-400/40"
+                  className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-sm dark:border-slate-700/80 dark:bg-[#162033] dark:hover:border-sky-500/40"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 dark:bg-emerald-400/10">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 dark:bg-sky-500/15">
                       <SkillIcon icon={group.icon} />
                     </div>
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                    <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
                       {group.title[locale]}
                     </h3>
                   </div>
@@ -274,7 +276,7 @@ export default function PortfolioClient() {
                     {group.items.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-lg border border-slate-200/90 bg-slate-50 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 transition-colors group-hover:border-emerald-500/25 dark:border-slate-700/80 dark:bg-slate-900/90 dark:text-slate-300"
+                        className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300"
                       >
                         {skill}
                       </span>
@@ -295,48 +297,47 @@ export default function PortfolioClient() {
               subtitle={uiCopy.sections.expSubtitle[locale]}
             />
 
-            <div className="relative mt-12 space-y-8 before:absolute before:top-2 before:bottom-2 before:left-[15px] before:w-px before:bg-slate-200 sm:before:left-[19px] dark:before:bg-slate-800">
+            <div className="relative mt-12 space-y-8 before:absolute before:top-2 before:bottom-2 before:left-[15px] before:w-px before:bg-slate-200 sm:before:left-[19px] dark:before:bg-slate-700/80">
               {experiences.map((exp, idx) => (
-                <article
-                  key={exp.id}
-                  className="relative pl-11 sm:pl-14"
-                >
+                <article key={exp.id} className="relative pl-11 sm:pl-14">
                   {/* Timeline Node */}
                   <span
                     className={`absolute top-6 left-2 flex h-4 w-4 items-center justify-center rounded-full border-2 sm:left-3 ${
                       idx === 0
-                        ? "border-emerald-500 bg-emerald-500/25 ring-4 ring-emerald-500/15"
-                        : "border-slate-400 bg-slate-50 dark:border-slate-600 dark:bg-[#080d16]"
+                        ? "border-blue-700 bg-blue-50 ring-4 ring-blue-100 dark:border-sky-400 dark:bg-sky-500/20 dark:ring-sky-500/15"
+                        : "border-slate-300 bg-white dark:border-slate-600 dark:bg-[#0F172A]"
                     }`}
                   >
                     {idx === 0 && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-blue-700 dark:bg-sky-400" />
                     )}
                   </span>
 
-                  <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-colors hover:border-emerald-500/35 sm:p-7 dark:border-slate-800 dark:bg-[#0d1424]/85">
+                  <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs transition-colors hover:border-blue-300 sm:p-7 dark:border-slate-700/80 dark:bg-[#162033] dark:hover:border-sky-500/40">
                     {/* Header */}
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-lg font-bold text-slate-900 sm:text-xl dark:text-white">
+                          <h3 className="text-lg font-bold text-slate-900 sm:text-xl dark:text-slate-50">
                             {exp.role[locale]}
                           </h3>
                           <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                             {exp.type[locale]}
                           </span>
                         </div>
-                        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                        <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm font-semibold text-blue-700 dark:text-sky-400">
                           <Briefcase className="h-4 w-4 shrink-0" />
                           <span>{exp.organization}</span>
-                          <span className="text-slate-300 dark:text-slate-700">•</span>
+                          <span className="text-slate-300 dark:text-slate-600">
+                            •
+                          </span>
                           <span className="font-normal text-slate-500 dark:text-slate-400">
                             {exp.location}
                           </span>
                         </p>
                       </div>
 
-                      <span className="inline-flex shrink-0 self-start rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-semibold text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300">
+                      <span className="inline-flex shrink-0 self-start rounded-lg border border-blue-200 bg-blue-50 px-3 py-1 font-mono text-xs font-semibold text-blue-800 dark:border-sky-500/25 dark:bg-sky-500/10 dark:text-sky-300">
                         {exp.period}
                       </span>
                     </div>
@@ -348,7 +349,7 @@ export default function PortfolioClient() {
                           key={item.title.en}
                           className="flex gap-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300"
                         >
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600/80 dark:bg-sky-400/80" />
                           <div>
                             <span className="font-semibold text-slate-900 dark:text-slate-100">
                               {item.title[locale]}:{" "}
@@ -360,11 +361,11 @@ export default function PortfolioClient() {
                     </ul>
 
                     {/* Tech Pills */}
-                    <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4 dark:border-slate-800/80">
+                    <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4 dark:border-slate-700/70">
                       {exp.tech.map((t) => (
                         <span
                           key={t}
-                          className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                          className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:bg-slate-800/90 dark:text-slate-300"
                         >
                           {t}
                         </span>
@@ -380,7 +381,7 @@ export default function PortfolioClient() {
         {/* INDEPENDENT PROJECTS */}
         <section
           id="projects"
-          className="border-y border-slate-200/80 bg-slate-100/60 py-16 sm:py-24 dark:border-slate-800/80 dark:bg-[#0b111e]/70"
+          className="border-y border-slate-200/90 bg-slate-100/70 py-16 sm:py-24 dark:border-slate-800/90 dark:bg-[#111b2e]"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -407,8 +408,8 @@ export default function PortfolioClient() {
                       onClick={() => setActiveCategory(cat)}
                       className={`cursor-pointer rounded-xl px-3.5 py-2 text-xs font-semibold transition-all ${
                         active
-                          ? "bg-emerald-600 text-white shadow-sm shadow-emerald-600/20 dark:bg-emerald-500 dark:text-slate-950"
-                          : "border border-slate-200 bg-white text-slate-600 hover:border-emerald-500/40 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300 dark:hover:text-white"
+                          ? "bg-blue-700 text-white shadow-xs dark:bg-sky-500 dark:text-slate-950"
+                          : "border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-slate-900 dark:border-slate-700 dark:bg-[#162033] dark:text-slate-300 dark:hover:text-white"
                       }`}
                     >
                       {uiCopy.projectFilters[cat][locale]}
@@ -422,21 +423,21 @@ export default function PortfolioClient() {
               {filteredProjects.map((project) => (
                 <article
                   key={project.id}
-                  className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-emerald-500/45 hover:shadow-lg hover:shadow-slate-900/5 dark:border-slate-800 dark:bg-[#0d1424]/90 dark:hover:border-emerald-400/40"
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md dark:border-slate-700/80 dark:bg-[#162033] dark:hover:border-sky-500/40"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:bg-emerald-400/10 dark:text-emerald-400">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-sky-500/15 dark:text-sky-400">
                         <FolderGit2 className="h-5 w-5" />
                       </div>
                       {project.highlightMetric && (
-                        <span className="rounded-full border border-cyan-500/25 bg-cyan-500/10 px-2.5 py-1 font-mono text-[11px] font-medium text-cyan-700 dark:border-cyan-400/25 dark:bg-cyan-400/10 dark:text-cyan-300">
+                        <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300">
                           {project.highlightMetric[locale]}
                         </span>
                       )}
                     </div>
 
-                    <h3 className="mt-4 text-lg font-bold text-slate-900 transition-colors group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+                    <h3 className="mt-4 text-lg font-bold text-slate-900 transition-colors group-hover:text-blue-700 dark:text-slate-50 dark:group-hover:text-sky-300">
                       {project.title[locale]}
                     </h3>
 
@@ -445,11 +446,11 @@ export default function PortfolioClient() {
                     </p>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4 dark:border-slate-800/80">
+                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4 dark:border-slate-700/70">
                     {project.tech.map((t) => (
                       <span
                         key={t}
-                        className="rounded-md border border-slate-200/80 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:border-slate-700/70 dark:bg-slate-900/90 dark:text-slate-300"
+                        className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-300"
                       >
                         {t}
                       </span>
@@ -473,13 +474,13 @@ export default function PortfolioClient() {
               {certifications.map((cert) => (
                 <div
                   key={cert.id}
-                  className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-emerald-500/40 dark:border-slate-800 dark:bg-[#0d1424]/85"
+                  className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs transition-colors hover:border-blue-300 dark:border-slate-700/80 dark:bg-[#162033] dark:hover:border-sky-500/40"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:bg-emerald-400/10 dark:text-emerald-400">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700 dark:bg-sky-500/15 dark:text-sky-400">
                     <Award className="h-5 w-5" />
                   </div>
                   <div>
-                    <span className="font-mono text-[11px] font-semibold text-emerald-700 uppercase dark:text-emerald-400">
+                    <span className="font-mono text-[11px] font-semibold text-blue-700 uppercase dark:text-sky-400">
                       {cert.category[locale]}
                     </span>
                     <h3 className="mt-1 text-sm font-semibold leading-snug text-slate-900 sm:text-base dark:text-slate-100">
@@ -495,16 +496,16 @@ export default function PortfolioClient() {
         {/* CONTACT SECTION */}
         <section
           id="contact"
-          className="border-t border-slate-200/80 bg-slate-100/70 py-16 sm:py-24 dark:border-slate-800/80 dark:bg-[#0b111e]/80"
+          className="border-t border-slate-200/90 bg-slate-100/70 py-16 sm:py-24 dark:border-slate-800/90 dark:bg-[#111b2e]"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm sm:p-12 dark:border-slate-800 dark:bg-gradient-to-br dark:from-[#0f172a] dark:to-[#090e1a]">
+            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-xs sm:p-12 dark:border-slate-700/80 dark:bg-[#162033]">
               <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
                 <div className="lg:col-span-6">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-medium text-emerald-700 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 font-mono text-xs font-medium text-blue-800 dark:border-sky-500/25 dark:bg-sky-500/10 dark:text-sky-300">
                     {uiCopy.sections.contactBadge[locale]}
                   </span>
-                  <h2 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+                  <h2 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
                     {uiCopy.sections.contactTitle[locale]}
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
@@ -515,7 +516,7 @@ export default function PortfolioClient() {
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-emerald-500 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-blue-800 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
                     >
                       {copiedEmail ? (
                         <>
@@ -533,7 +534,7 @@ export default function PortfolioClient() {
                     <a
                       href={profile.cvPdfPath}
                       download="Jakfar_Shodiq_CV_ATS.pdf"
-                      className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-emerald-500/50 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-emerald-400/50 dark:hover:text-emerald-300"
+                      className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-blue-400 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:border-sky-400/50 dark:hover:text-sky-300"
                     >
                       <Download className="h-4 w-4" />
                       {uiCopy.hero.primaryCta[locale]}
@@ -545,14 +546,14 @@ export default function PortfolioClient() {
                 <div className="grid gap-3.5 sm:grid-cols-2 lg:col-span-6">
                   <a
                     href={`mailto:${profile.email}`}
-                    className="group flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 transition-all hover:border-emerald-500/40 dark:border-slate-800 dark:bg-slate-900/70"
+                    className="group flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition-all hover:border-blue-300 hover:bg-blue-50/40 dark:border-slate-700/80 dark:bg-slate-800/60 dark:hover:border-sky-500/40"
                   >
-                    <Mail className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    <Mail className="mt-0.5 h-5 w-5 shrink-0 text-blue-700 dark:text-sky-400" />
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                         Email
                       </p>
-                      <p className="mt-0.5 truncate text-sm font-semibold text-slate-900 group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+                      <p className="mt-0.5 truncate text-sm font-semibold text-slate-900 group-hover:text-blue-700 dark:text-slate-100 dark:group-hover:text-sky-300">
                         {profile.email}
                       </p>
                     </div>
@@ -562,14 +563,14 @@ export default function PortfolioClient() {
                     href={profile.phoneHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 transition-all hover:border-emerald-500/40 dark:border-slate-800 dark:bg-slate-900/70"
+                    className="group flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition-all hover:border-blue-300 hover:bg-blue-50/40 dark:border-slate-700/80 dark:bg-slate-800/60 dark:hover:border-sky-500/40"
                   >
-                    <Phone className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    <Phone className="mt-0.5 h-5 w-5 shrink-0 text-blue-700 dark:text-sky-400" />
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                         {uiCopy.sections.whatsappLabel[locale]}
                       </p>
-                      <p className="mt-0.5 text-sm font-semibold text-slate-900 group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+                      <p className="mt-0.5 text-sm font-semibold text-slate-900 group-hover:text-blue-700 dark:text-slate-100 dark:group-hover:text-sky-300">
                         {profile.phone}
                       </p>
                     </div>
@@ -579,14 +580,14 @@ export default function PortfolioClient() {
                     href={profile.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 transition-all hover:border-emerald-500/40 dark:border-slate-800 dark:bg-slate-900/70"
+                    className="group flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition-all hover:border-blue-300 hover:bg-blue-50/40 dark:border-slate-700/80 dark:bg-slate-800/60 dark:hover:border-sky-500/40"
                   >
-                    <GitHubIcon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    <GitHubIcon className="mt-0.5 h-5 w-5 shrink-0 text-blue-700 dark:text-sky-400" />
                     <div className="min-w-0">
                       <p className="flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
                         GitHub <ExternalLink className="h-3 w-3" />
                       </p>
-                      <p className="mt-0.5 truncate text-sm font-semibold text-slate-900 group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+                      <p className="mt-0.5 truncate text-sm font-semibold text-slate-900 group-hover:text-blue-700 dark:text-slate-100 dark:group-hover:text-sky-300">
                         {profile.githubHandle}
                       </p>
                     </div>
@@ -596,14 +597,14 @@ export default function PortfolioClient() {
                     href={profile.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 transition-all hover:border-emerald-500/40 dark:border-slate-800 dark:bg-slate-900/70"
+                    className="group flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition-all hover:border-blue-300 hover:bg-blue-50/40 dark:border-slate-700/80 dark:bg-slate-800/60 dark:hover:border-sky-500/40"
                   >
-                    <LinkedInIcon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                    <LinkedInIcon className="mt-0.5 h-5 w-5 shrink-0 text-blue-700 dark:text-sky-400" />
                     <div className="min-w-0">
                       <p className="flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400">
                         LinkedIn <ExternalLink className="h-3 w-3" />
                       </p>
-                      <p className="mt-0.5 truncate text-sm font-semibold text-slate-900 group-hover:text-emerald-600 dark:text-white dark:group-hover:text-emerald-400">
+                      <p className="mt-0.5 truncate text-sm font-semibold text-slate-900 group-hover:text-blue-700 dark:text-slate-100 dark:group-hover:text-sky-300">
                         {profile.linkedinHandle}
                       </p>
                     </div>
@@ -616,10 +617,10 @@ export default function PortfolioClient() {
       </main>
 
       {/* FOOTER */}
-      <footer className="border-t border-slate-200/80 bg-slate-50 py-8 dark:border-slate-800/80 dark:bg-[#080d16]">
+      <footer className="border-t border-slate-200/90 bg-white py-8 dark:border-slate-800/90 dark:bg-[#0F172A]">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8 dark:text-slate-400">
           <div className="flex items-center gap-2">
-            <Layers className="h-4 w-4 text-emerald-500" />
+            <Layers className="h-4 w-4 text-blue-700 dark:text-sky-400" />
             <span>
               © {new Date().getFullYear()} {profile.name}.{" "}
               {uiCopy.sections.footerNote[locale]}
