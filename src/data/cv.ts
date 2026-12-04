@@ -45,6 +45,23 @@ export interface CertificationItem {
   category: LocalizedText;
 }
 
+export interface SocialLinkItem {
+  id: string;
+  platform:
+    | "whatsapp"
+    | "linkedin"
+    | "github"
+    | "email"
+    | "telegram"
+    | "instagram"
+    | "x"
+    | "youtube";
+  label: string;
+  handle: string;
+  href: string;
+  actionText: LocalizedText;
+}
+
 /**
  * Format dinamis untuk menambah section baru di masa depan
  * (misalnya: Organisasi, Penghargaan, Publikasi, Bahasa, dll.)
@@ -733,6 +750,58 @@ export const certifications: CertificationItem[] = [
     title: "Pelatihan Manajemen Referensi Riset Menggunakan Mendeley",
     category: { id: "Metodologi Riset", en: "Research" },
   },
+];
+
+export const socialLinks: SocialLinkItem[] = [
+  {
+    id: "whatsapp",
+    platform: "whatsapp",
+    label: "WhatsApp",
+    handle: "+62 812-6862-7460",
+    href: "https://wa.me/6281268627460?text=Halo%20Jakfar%2C%20saya%20melihat%20CV%20Anda%20di%20jakfarshodiq230.github.io%20dan%20ingin%20berdiskusi.",
+    actionText: { id: "Chat langsung", en: "Message directly" },
+  },
+  {
+    id: "linkedin",
+    platform: "linkedin",
+    label: "LinkedIn",
+    handle: "in/jakfarshodiq230",
+    href: "https://www.linkedin.com/in/jakfarshodiq230",
+    actionText: { id: "Terhubung di LinkedIn", en: "Connect on LinkedIn" },
+  },
+  {
+    id: "github",
+    platform: "github",
+    label: "GitHub",
+    handle: "@jakfarshodiq230",
+    href: "https://github.com/jakfarshodiq230",
+    actionText: { id: "Lihat repositori", en: "Explore repositories" },
+  },
+  {
+    id: "email",
+    platform: "email",
+    label: "Email",
+    handle: "jakfarshodiq230@gmail.com",
+    href: "mailto:jakfarshodiq230@gmail.com?subject=Peluang%20Kerja%20%2F%20Kolaborasi%20-%20Jakfar%20Shodiq",
+    actionText: { id: "Kirim email", en: "Send an email" },
+  },
+  // Tambah media sosial lain (Instagram, Telegram, X, YouTube) cukup uncomment di bawah:
+  // {
+  //   id: "instagram",
+  //   platform: "instagram",
+  //   label: "Instagram",
+  //   handle: "@username_anda",
+  //   href: "https://instagram.com/username_anda",
+  //   actionText: { id: "Buka profil", en: "Open profile" },
+  // },
+  // {
+  //   id: "telegram",
+  //   platform: "telegram",
+  //   label: "Telegram",
+  //   handle: "@username_anda",
+  //   href: "https://t.me/username_anda",
+  //   actionText: { id: "Chat di Telegram", en: "Message on Telegram" },
+  // },
 ];
 
 /**

@@ -6,6 +6,15 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan
 
 ---
 
+## [1.4.2] — 2026-12-04
+
+### Ditambahkan (Added)
+- **Kartu Media Sosial Langsung pada `#contact`**:
+  - Membuat komponen ikon merek resmi `src/components/SocialIcons.tsx` (WhatsApp, LinkedIn, GitHub, Email, Telegram, Instagram, X, YouTube).
+  - Menambahkan konfigurasi `socialLinks` terpusat di `src/data/cv.ts` sehingga setiap kartu langsung membuka WhatsApp (dengan pesan pembuka siap kirim), LinkedIn, GitHub, atau Email, serta mendukung penambahan media sosial lain (Instagram/Telegram/X/YouTube) cukup lewat 1 entri data.
+
+---
+
 ## [1.4.1] — 2026-12-04
 
 ### Diubah (Changed)

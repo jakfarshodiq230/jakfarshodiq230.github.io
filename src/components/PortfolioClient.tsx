@@ -8,9 +8,7 @@ import {
   Copy,
   Download,
   GraduationCap,
-  Mail,
   MapPin,
-  Phone,
   Printer,
 } from "lucide-react";
 import {
@@ -22,6 +20,7 @@ import {
   ProjectCategory,
   projects,
   skillGroups,
+  socialLinks,
   uiCopy,
 } from "@/data/cv";
 import githubSummary from "@/data/github-activity.json";
@@ -29,6 +28,26 @@ import { downloadAtsCvPdf } from "@/lib/generateAtsPdf";
 import AtsResumeDocument from "./AtsResumeDocument";
 import GitHubActivitySection from "./GitHubActivitySection";
 import Navbar from "./Navbar";
+import { SocialIcon, SocialPlatform } from "./SocialIcons";
+
+const SOCIAL_ACCENT: Record<SocialPlatform, string> = {
+  whatsapp:
+    "bg-[#25D366]/12 text-[#16A34A] group-hover:bg-[#25D366] group-hover:text-white dark:bg-[#25D366]/15 dark:text-[#4ADE80] dark:group-hover:bg-[#25D366] dark:group-hover:text-slate-950",
+  linkedin:
+    "bg-[#0A66C2]/12 text-[#0A66C2] group-hover:bg-[#0A66C2] group-hover:text-white dark:bg-[#0A66C2]/20 dark:text-[#60A5FA] dark:group-hover:bg-[#0A66C2] dark:group-hover:text-white",
+  github:
+    "bg-slate-900/10 text-slate-900 group-hover:bg-slate-900 group-hover:text-white dark:bg-white/10 dark:text-white dark:group-hover:bg-white dark:group-hover:text-slate-950",
+  email:
+    "bg-blue-700/10 text-blue-700 group-hover:bg-blue-700 group-hover:text-white dark:bg-blue-500/15 dark:text-blue-400 dark:group-hover:bg-blue-600 dark:group-hover:text-white",
+  telegram:
+    "bg-[#229ED9]/12 text-[#229ED9] group-hover:bg-[#229ED9] group-hover:text-white dark:bg-[#229ED9]/20 dark:text-[#38BDF8]",
+  instagram:
+    "bg-[#E1306C]/12 text-[#E1306C] group-hover:bg-[#E1306C] group-hover:text-white dark:bg-[#E1306C]/20 dark:text-[#F472B6]",
+  x:
+    "bg-slate-900/10 text-slate-900 group-hover:bg-slate-900 group-hover:text-white dark:bg-white/10 dark:text-white",
+  youtube:
+    "bg-[#FF0000]/12 text-[#DC2626] group-hover:bg-[#DC2626] group-hover:text-white dark:bg-[#EF4444]/20 dark:text-[#F87171]",
+};
 
 const projectCategories: ProjectCategory[] = [
   "all",
@@ -322,8 +341,9 @@ export default function PortfolioClient() {
                       href={profile.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-200 py-2 text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/[0.04]"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-200 py-2 text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/[0.04]"
                     >
+                      <SocialIcon platform="github" className="h-3.5 w-3.5" />
                       GitHub
                       <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
                     </a>
@@ -331,8 +351,9 @@ export default function PortfolioClient() {
                       href={profile.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg border border-slate-200 py-2 text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/[0.04]"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-200 py-2 text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/[0.04]"
                     >
+                      <SocialIcon platform="linkedin" className="h-3.5 w-3.5 text-[#0A66C2] dark:text-[#60A5FA]" />
                       LinkedIn
                       <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
                     </a>
@@ -670,99 +691,74 @@ export default function PortfolioClient() {
             </section>
           ))}
 
-          {/* CONTACT */}
+          {/* CONTACT & SOCIAL MEDIA */}
           <section id="contact" className="py-10 pb-16 sm:py-14 sm:pb-20">
             <SectionHeader
-              title={uiCopy.sections.contact[locale]}
+              title={
+                locale === "id"
+                  ? "Kontak & Media Sosial"
+                  : "Contact & Social Media"
+              }
               description={
                 locale === "id"
-                  ? "Silakan hubungi melalui email, WhatsApp, atau tautan profesional di bawah ini."
-                  : "Feel free to reach out directly via email, WhatsApp, or professional profiles below."
+                  ? "Klik langsung salah satu kanal di bawah untuk terhubung lewat WhatsApp, LinkedIn, GitHub, atau Email."
+                  : "Click any channel below to connect directly via WhatsApp, LinkedIn, GitHub, or Email."
+              }
+              rightSlot={
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex cursor-pointer items-center gap-1.5 self-start rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-2xs transition-colors hover:border-slate-300 hover:text-slate-950 sm:self-auto dark:border-white/10 dark:bg-[#111827] dark:text-slate-200 dark:hover:border-white/20 dark:hover:text-white"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                      {uiCopy.actions.emailCopied[locale]}
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      {uiCopy.actions.copyEmail[locale]}
+                    </>
+                  )}
+                </button>
               }
             />
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <a
-                href={`mailto:${profile.email}`}
-                className="surface-card-interactive group flex flex-col justify-between p-5"
-              >
-                <div className="flex items-center justify-between text-slate-400">
-                  <Mail className="h-4 w-4 text-blue-700 dark:text-blue-400" />
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </div>
-                <div className="mt-4">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Email
-                  </p>
-                  <p className="mt-0.5 truncate text-sm font-semibold text-slate-900 dark:text-white">
-                    {profile.email}
-                  </p>
-                </div>
-              </a>
+              {socialLinks.map((social) => {
+                const isExternal = social.platform !== "email";
+                return (
+                  <a
+                    key={social.id}
+                    href={social.href}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noopener noreferrer" : undefined}
+                    className="surface-card-interactive group flex flex-col justify-between p-5"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span
+                        className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${SOCIAL_ACCENT[social.platform]}`}
+                      >
+                        <SocialIcon platform={social.platform} className="h-5 w-5" />
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-slate-900 dark:group-hover:text-white" />
+                    </div>
 
-              <a
-                href={profile.phoneHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="surface-card-interactive group flex flex-col justify-between p-5"
-              >
-                <div className="flex items-center justify-between text-slate-400">
-                  <Phone className="h-4 w-4 text-blue-700 dark:text-blue-400" />
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </div>
-                <div className="mt-4">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    WhatsApp / Telepon
-                  </p>
-                  <p className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-white">
-                    {profile.phone}
-                  </p>
-                </div>
-              </a>
-
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="surface-card-interactive group flex flex-col justify-between p-5"
-              >
-                <div className="flex items-center justify-between text-slate-400">
-                  <span className="font-mono text-xs font-bold text-blue-700 dark:text-blue-400">
-                    GH
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </div>
-                <div className="mt-4">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    GitHub
-                  </p>
-                  <p className="mt-0.5 truncate text-sm font-semibold text-slate-900 dark:text-white">
-                    {profile.githubDisplay}
-                  </p>
-                </div>
-              </a>
-
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="surface-card-interactive group flex flex-col justify-between p-5"
-              >
-                <div className="flex items-center justify-between text-slate-400">
-                  <span className="font-mono text-xs font-bold text-blue-700 dark:text-blue-400">
-                    in
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </div>
-                <div className="mt-4">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    LinkedIn
-                  </p>
-                  <p className="mt-0.5 truncate text-sm font-semibold text-slate-900 dark:text-white">
-                    linkedin.com/in/jakfarshodiq230
-                  </p>
-                </div>
-              </a>
+                    <div className="mt-5">
+                      <p className="text-sm font-bold text-slate-900 dark:text-white">
+                        {social.label}
+                      </p>
+                      <p className="mt-0.5 truncate font-mono text-xs text-slate-600 dark:text-slate-300">
+                        {social.handle}
+                      </p>
+                      <p className="mt-2.5 text-[11px] font-medium text-blue-700 group-hover:underline dark:text-blue-400">
+                        {social.actionText[locale]} →
+                      </p>
+                    </div>
+                  </a>
+                );
+              })}
             </div>
           </section>
         </main>
