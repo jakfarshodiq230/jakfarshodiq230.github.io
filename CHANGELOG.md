@@ -6,6 +6,13 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan
 
 ---
 
+## [1.5.2] — 2026-12-04
+
+### Diubah (Changed)
+- **Menghapus Nomor Indeks (`01`–`06`) di Atas Judul Section**: Menghilangkan penomoran `01 —` s.d. `06 —` pada `SectionHeader` (`src/components/PortfolioClient.tsx`) agar judul setiap section tampil lebih bersih, dengan pembeda tetap dijaga oleh warna latar selang-seling yang halus.
+
+---
+
 ## [1.5.1] — 2026-12-04
 
 ### Diperbaiki (Fixed)

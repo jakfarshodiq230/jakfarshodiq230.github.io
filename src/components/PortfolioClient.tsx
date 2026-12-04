@@ -60,12 +60,10 @@ const projectCategories: ProjectCategory[] = [
 ];
 
 function SectionHeader({
-  index,
   title,
   description,
   rightSlot,
 }: {
-  index?: string;
   title: string;
   description?: string;
   rightSlot?: React.ReactNode;
@@ -73,14 +71,6 @@ function SectionHeader({
   return (
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        {index && (
-          <div className="mb-2 flex items-center gap-2">
-            <span className="font-mono text-[11px] font-semibold tracking-wider text-blue-700 dark:text-blue-400">
-              {index}
-            </span>
-            <span className="h-px w-6 bg-blue-700/30 dark:bg-blue-400/35" />
-          </div>
-        )}
         <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-[1.75rem] dark:text-white">
           {title}
         </h2>
@@ -388,7 +378,6 @@ export default function PortfolioClient() {
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
               <Reveal>
                 <SectionHeader
-                  index="01"
                   title={uiCopy.sections.experience[locale]}
                   description={
                     locale === "id"
@@ -473,7 +462,6 @@ export default function PortfolioClient() {
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
               <Reveal>
                 <SectionHeader
-                  index="02"
                   title={uiCopy.sections.projects[locale]}
                   description={
                     locale === "id"
@@ -564,7 +552,6 @@ export default function PortfolioClient() {
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
               <Reveal>
                 <SectionHeader
-                  index="03"
                   title={locale === "id" ? "Aktivitas GitHub" : "GitHub Activity"}
                   description={
                     locale === "id"
@@ -587,7 +574,6 @@ export default function PortfolioClient() {
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
               <Reveal>
                 <SectionHeader
-                  index="04"
                   title={uiCopy.sections.skills[locale]}
                   description={
                     locale === "id"
@@ -655,7 +641,6 @@ export default function PortfolioClient() {
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
               <Reveal>
                 <SectionHeader
-                  index="05"
                   title={uiCopy.sections.certifications[locale]}
                 />
               </Reveal>
@@ -687,7 +672,6 @@ export default function PortfolioClient() {
               <div className="mx-auto max-w-6xl px-5 sm:px-8">
                 <Reveal>
                   <SectionHeader
-                    index={String(6 + sIdx).padStart(2, "0")}
                     title={sec.title[locale]}
                   />
                 </Reveal>
@@ -785,7 +769,6 @@ export default function PortfolioClient() {
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
               <Reveal>
                 <SectionHeader
-                  index={String(6 + extraSections.length).padStart(2, "0")}
                   title={
                     locale === "id"
                       ? "Kontak & Media Sosial"
