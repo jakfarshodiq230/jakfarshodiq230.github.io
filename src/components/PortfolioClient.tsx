@@ -15,6 +15,7 @@ import {
 } from "@/data/cv";
 import { downloadAtsCvPdf } from "@/lib/generateAtsPdf";
 import AtsResumeDocument from "./AtsResumeDocument";
+import GitHubActivitySection from "./GitHubActivitySection";
 import Navbar from "./Navbar";
 
 const projectCategories: ProjectCategory[] = [
@@ -356,6 +357,14 @@ export default function PortfolioClient() {
                 </article>
               ))}
             </div>
+          </SectionRow>
+
+          {/* GITHUB CONTRIBUTIONS & ACTIVITY */}
+          <SectionRow
+            id="github"
+            label={locale === "id" ? "Aktivitas GitHub" : "GitHub Activity"}
+          >
+            <GitHubActivitySection locale={locale} />
           </SectionRow>
 
           {/* TECHNICAL SKILLS */}

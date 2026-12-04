@@ -6,6 +6,16 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan
 
 ---
 
+## [1.3.0] — 2026-12-04
+
+### Ditambahkan (Added)
+- **Integrasi Langsung GitHub Contributions & Contribution Activity (`jakfarshodiq230`)**:
+  - Script sinkronisasi [scripts/fetch-github-activity.mjs](scripts/fetch-github-activity.mjs) (`npm run sync:github`) yang mengambil kalender kontribusi 1 tahun terakhir (termasuk kontribusi repositori privat yang dianonimkan secara aman) serta ringkasan **Contribution activity** bulanan (commit repositori publik, repositori baru, dan jumlah kontribusi pada repositori privat) ke `src/data/github-activity.json`.
+  - Komponen [src/components/GitHubActivitySection.tsx](src/components/GitHubActivitySection.tsx) bergaya editorial dengan kalender heatmap 53 minggu, info tanggal saat hover, dan timeline **Contribution activity** dengan tombol *Show more activity*.
+- **Auto-Sync Harian di GitHub Actions**: Workflow `.github/workflows/deploy.yml` kini otomatis menjalankan `npm run sync:github` setiap kali push ke `main` dan terjadwal harian setiap pukul 09.00 WIB (`cron: "0 2 * * *"`).
+
+---
+
 ## [1.2.0] — 2026-12-04
 
 ### Diubah (Changed)

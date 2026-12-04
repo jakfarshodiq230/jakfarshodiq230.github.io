@@ -746,6 +746,7 @@ export const uiCopy = {
     skills: { id: "Keahlian", en: "Skills" },
     experience: { id: "Pengalaman", en: "Experience" },
     projects: { id: "Proyek", en: "Projects" },
+    github: { id: "GitHub", en: "GitHub" },
     certifications: { id: "Sertifikat", en: "Certifications" },
     contact: { id: "Kontak", en: "Contact" },
   },

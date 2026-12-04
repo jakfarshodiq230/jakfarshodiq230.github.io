@@ -3,6 +3,9 @@ name: Deploy Next.js CV to GitHub Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    # Auto-sync GitHub contributions & rebuild daily at 09:00 WIB (02:00 UTC)
+    - cron: "0 2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -32,6 +35,12 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Sync GitHub contributions & activity
+        env:
+          GITHUB_USERNAME: jakfarshodiq230
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+        run: npm run sync:github
 
       - name: Build static site
         run: npm run build
