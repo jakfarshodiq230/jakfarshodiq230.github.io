@@ -6,6 +6,16 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan
 
 ---
 
+## [1.4.3] — 2026-12-04
+
+### Ditambahkan (Added)
+- **Proyek ERP Odoo — Manajemen Usaha Mandiri (MSM)**:
+  - Menambahkan proyek **Sistem ERP Manajemen Usaha Mandiri (MSM — Odoo)** (`jakfarshodiq230/Manajemen-Usaha-Mandiri-MSM`, Private Repo) pada `projects` di `src/data/cv.ts` — otomatis tampil di Website, Cetak CV, dan Download PDF ATS.
+  - Menambahkan **Odoo ERP** ke daftar keahlian *Framework & Library (Back-End)* dan *Teknologi Utama* pada kartu Ringkasan Profil.
+  - Menambahkan dukungan opsional `repoUrl` & indikator `Repo Privat / Private Repo` pada kartu proyek.
+
+---
+
 ## [1.4.2] — 2026-12-04
 
 ### Ditambahkan (Added)

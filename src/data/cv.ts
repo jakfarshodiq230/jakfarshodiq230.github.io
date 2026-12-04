@@ -27,6 +27,8 @@ export interface ProjectItem {
   category: Exclude<ProjectCategory, "all">;
   summary: LocalizedText;
   tech: string[];
+  repoUrl?: string;
+  isPrivateRepo?: boolean;
 }
 
 export interface SkillGroup {
@@ -154,7 +156,7 @@ export const skillGroups: SkillGroup[] = [
     subGroups: [
       {
         label: { id: "Back-End", en: "Back-End" },
-        items: ["Laravel", "CodeIgniter", "Node.js", "Golang"],
+        items: ["Laravel", "CodeIgniter", "Node.js", "Golang", "Odoo ERP"],
       },
       {
         label: { id: "Front-End", en: "Front-End" },
@@ -623,6 +625,21 @@ export const experiences: ExperienceItem[] = [
 ];
 
 export const projects: ProjectItem[] = [
+  {
+    id: "odoo-msm",
+    title: {
+      id: "Sistem ERP Manajemen Usaha Mandiri (MSM — Odoo)",
+      en: "Manajemen Usaha Mandiri (MSM) ERP System — Odoo",
+    },
+    category: "enterprise",
+    summary: {
+      id: "Pengembangan dan kustomisasi modul ERP berbasis Odoo (Python, XML/QWeb, PostgreSQL) untuk sistem Manajemen Usaha Mandiri (MSM) guna mendukung digitalisasi operasional, pengelolaan proses bisnis terpadu, serta pelaporan usaha secara terpusat.",
+      en: "Development and customization of Odoo ERP modules (Python, XML/QWeb, PostgreSQL) for Manajemen Usaha Mandiri (MSM) to streamline business operations, integrated workflows, and centralized operational reporting.",
+    },
+    tech: ["Odoo ERP", "Python", "XML / QWeb", "PostgreSQL", "Docker", "GitHub Actions", "Remote Server VPS"],
+    repoUrl: "https://github.com/jakfarshodiq230/Manajemen-Usaha-Mandiri-MSM",
+    isPrivateRepo: true,
+  },
   {
     id: "pos-sparepart",
     title: {

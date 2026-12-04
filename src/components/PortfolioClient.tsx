@@ -8,6 +8,7 @@ import {
   Copy,
   Download,
   GraduationCap,
+  Lock,
   MapPin,
   Printer,
 } from "lucide-react";
@@ -301,6 +302,7 @@ export default function PortfolioClient() {
                       {[
                         "Golang",
                         "Laravel",
+                        "Odoo ERP",
                         "Python",
                         "Vue.js",
                         "Next.js",
@@ -308,7 +310,6 @@ export default function PortfolioClient() {
                         "CI/CD",
                         "Docker",
                         "Remote VPS",
-                        "LDAP",
                       ].map((t) => (
                         <span
                           key={t}
@@ -486,9 +487,28 @@ export default function PortfolioClient() {
                   className="surface-card-interactive flex flex-col justify-between p-6"
                 >
                   <div>
-                    <span className="font-mono text-[11px] font-semibold text-blue-700 uppercase dark:text-blue-400">
-                      {uiCopy.projectFilters[project.category][locale]}
-                    </span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] font-semibold text-blue-700 uppercase dark:text-blue-400">
+                        {uiCopy.projectFilters[project.category][locale]}
+                      </span>
+                      {project.repoUrl &&
+                        (project.isPrivateRepo ? (
+                          <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[10px] font-medium text-slate-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400">
+                            <Lock className="h-2.5 w-2.5" />
+                            {locale === "id" ? "Repo Privat" : "Private Repo"}
+                          </span>
+                        ) : (
+                          <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-0.5 font-mono text-[11px] font-medium text-slate-500 transition-colors hover:text-blue-700 dark:text-slate-400 dark:hover:text-blue-400"
+                          >
+                            GitHub
+                            <ArrowUpRight className="h-3 w-3" />
+                          </a>
+                        ))}
+                    </div>
                     <h3 className="mt-2 text-base font-bold tracking-tight text-slate-950 sm:text-[17px] dark:text-white">
                       {project.title[locale]}
                     </h3>
