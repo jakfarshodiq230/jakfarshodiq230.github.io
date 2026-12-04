@@ -6,6 +6,14 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan
 
 ---
 
+## [1.5.0] — 2026-12-04
+
+### Ditambahkan (Added)
+- **Pembeda Section Selang-Seling Lembut (*Alternating Bands*) + Indeks Section (`01`–`06`)**: Memisahkan setiap section (*Profil, Pengalaman Kerja, Proyek Mandiri, Aktivitas GitHub, Keahlian Teknis, Sertifikat, Kontak*) dengan warna latar selang-seling yang sangat halus (`#F5F7FA` / `#FFFFFF` di Light Mode dan `#0B0F17` / `#0F1522` di Dark Mode) beserta border tipis `1px`.
+- **Animasi Scroll-Reveal Ringan (`src/components/Reveal.tsx`)**: Animasi *fade-in* + geser halus `12px` sekali tampil menggunakan `IntersectionObserver` tanpa library tambahan, cepat (`420ms`), otomatis nonaktif saat `prefers-reduced-motion` aktif, dan aman untuk `@media print`.
+
+---
+
 ## [1.4.8] — 2026-12-04
 
 ### Diubah (Changed)
