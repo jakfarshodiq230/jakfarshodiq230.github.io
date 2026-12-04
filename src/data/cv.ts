@@ -27,14 +27,16 @@ export interface ProjectItem {
   category: Exclude<ProjectCategory, "all">;
   summary: LocalizedText;
   tech: string[];
-  highlightMetric?: LocalizedText;
 }
 
 export interface SkillGroup {
   id: string;
-  icon: "code" | "server" | "layout" | "database" | "network" | "wrench";
   title: LocalizedText;
-  items: string[];
+  items?: string[];
+  subGroups?: {
+    label: LocalizedText;
+    items: string[];
+  }[];
 }
 
 export interface CertificationItem {
@@ -43,120 +45,108 @@ export interface CertificationItem {
   category: LocalizedText;
 }
 
+/**
+ * Format dinamis untuk menambah section baru di masa depan
+ * (misalnya: Organisasi, Penghargaan, Publikasi, Bahasa, dll.)
+ * Setiap item di `extraSections` otomatis tampil di Website, Cetak CV, dan Download PDF ATS.
+ */
+export type CustomSection =
+  | {
+      id: string;
+      format: "bullets";
+      title: LocalizedText;
+      items: LocalizedText[];
+    }
+  | {
+      id: string;
+      format: "paragraph";
+      title: LocalizedText;
+      content: LocalizedText;
+    }
+  | {
+      id: string;
+      format: "keyValue";
+      title: LocalizedText;
+      items: {
+        label: LocalizedText;
+        value: LocalizedText;
+      }[];
+    }
+  | {
+      id: string;
+      format: "entries";
+      title: LocalizedText;
+      entries: {
+        heading: LocalizedText;
+        subheading?: LocalizedText;
+        period?: string;
+        description?: LocalizedText;
+        bullets?: LocalizedText[];
+      }[];
+    };
+
 export const profile = {
   name: "Jakfar Shodiq",
-  monogram: "JS",
   role: {
     id: "Full Stack Software Engineer",
     en: "Full Stack Software Engineer",
   },
-  availability: {
-    id: "Terbuka untuk peluang & kolaborasi proyek",
-    en: "Open to opportunities & engineering collaborations",
-  },
-  location: "Pekanbaru, Riau, Indonesia",
+  location: "Pekanbaru, Riau",
+  locationFull: "Pekanbaru, Riau, Indonesia",
   phone: "+62 812-6862-7460",
   phoneHref: "https://wa.me/6281268627460",
   email: "jakfarshodiq230@gmail.com",
   github: "https://github.com/jakfarshodiq230",
-  githubHandle: "github.com/jakfarshodiq230",
+  githubDisplay: "github.com/jakfarshodiq230",
   linkedin: "https://www.linkedin.com/in/jakfarshodiq230",
-  linkedinHandle: "linkedin.com/in/jakfarshodiq230",
-  cvPdfPath: "/cv-jakfar-shodiq.pdf",
+  linkedinDisplay: "www.linkedin.com/in/jakfarshodiq230",
   summary: {
     id: "Lulusan S1 Teknik Informatika Universitas Islam Riau (IPK 3.51) dengan pengalaman lebih dari 6 tahun sebagai Full Stack Software Engineer. Terampil merancang, mengembangkan, dan mengintegrasikan sistem perangkat lunak skala enterprise dan pelayanan publik menggunakan Golang, Laravel, Python, dan Vue.js. Memiliki rekam jejak kuat dalam arsitektur Microservices, RESTful API Integration, High-Throughput Database Management, serta otentikasi terpusat berbasis Microsoft LDAP maupun OAuth / Social Auth.",
-    en: "Informatics Engineering graduate from Universitas Islam Riau (GPA 3.51) with over 6 years of experience as a Full Stack Software Engineer. Skilled in architecting, developing, and integrating enterprise-scale and public service software systems using Golang, Laravel, Python, and Vue.js. Proven track record in Microservices architecture, RESTful API integration, high-throughput database management, and centralized authentication via Microsoft LDAP and OAuth / Social Auth.",
+    en: "Informatics Engineering graduate from Universitas Islam Riau (GPA 3.51) with over 6 years of experience as a Full Stack Software Engineer. Skilled in designing, developing, and integrating enterprise-scale and public service software systems using Golang, Laravel, Python, and Vue.js. Strong track record in Microservices architecture, RESTful API Integration, High-Throughput Database Management, and centralized authentication via Microsoft LDAP as well as OAuth / Social Auth.",
   },
-  heroTagline: {
-    id: "Merancang arsitektur backend performa tinggi, ekosistem microservices, dan aplikasi web modern untuk skala enterprise serta pelayanan publik.",
-    en: "Engineering high-throughput backend architectures, microservices ecosystems, and modern web applications for enterprise and public service platforms.",
-  },
-  stats: [
-    {
-      value: "6+",
-      label: { id: "Tahun Pengalaman", en: "Years Experience" },
-    },
-    {
-      value: "6",
-      label: { id: "Instansi & Perusahaan", en: "Organizations" },
-    },
-    {
-      value: "8+",
-      label: { id: "Proyek Unggulan", en: "Featured Projects" },
-    },
-    {
-      value: "3.51",
-      label: { id: "IPK S1 Informatika", en: "Informatics GPA" },
-    },
-  ],
   education: {
     degree: {
       id: "S1 Teknik Informatika",
-      en: "Bachelor of Informatics Engineering (S.Kom)",
+      en: "Bachelor of Informatics Engineering (S1)",
     },
     institution: "Universitas Islam Riau (UIR)",
     location: "Pekanbaru, Riau",
-    gpa: "3.51 / 4.00",
+    gpa: "3.51",
     focus: {
       id: "Rekayasa Perangkat Lunak, Sistem Informasi, Algoritma & Data Mining (NLP)",
       en: "Software Engineering, Information Systems, Algorithms & Data Mining (NLP)",
     },
   },
-  coreCompetencies: [
-    {
-      id: "Full-Stack Web Development",
-      en: "Full-Stack Web Development",
-    },
-    {
-      id: "Back-End Core API Development",
-      en: "Back-End Core API Development",
-    },
-    {
-      id: "Database Architecture & Optimization",
-      en: "Database Architecture & Optimization",
-    },
-    {
-      id: "System Debugging & Testing",
-      en: "System Debugging & Testing",
-    },
-    {
-      id: "Digital Transformation & Automated Workflows",
-      en: "Digital Transformation & Automated Workflows",
-    },
-  ],
 };
 
 export const skillGroups: SkillGroup[] = [
   {
     id: "languages",
-    icon: "code",
     title: {
       id: "Bahasa Pemrograman",
       en: "Programming Languages",
     },
-    items: ["Golang (Go)", "PHP", "JavaScript", "Python", "HTML5", "CSS3"],
+    items: ["PHP", "JavaScript", "Golang (Go)", "Python", "HTML5", "CSS3"],
   },
   {
-    id: "backend",
-    icon: "server",
+    id: "frameworks",
     title: {
-      id: "Back-End Framework",
-      en: "Back-End Frameworks",
+      id: "Framework & Library",
+      en: "Frameworks & Libraries",
     },
-    items: ["Golang", "Laravel", "CodeIgniter (CI3 & CI4)", "Node.js"],
-  },
-  {
-    id: "frontend",
-    icon: "layout",
-    title: {
-      id: "Front-End Framework",
-      en: "Front-End Frameworks",
-    },
-    items: ["Vue.js", "React.js", "Next.js", "Bootstrap"],
+    subGroups: [
+      {
+        label: { id: "Back-End", en: "Back-End" },
+        items: ["Laravel", "CodeIgniter", "Node.js", "Golang"],
+      },
+      {
+        label: { id: "Front-End", en: "Front-End" },
+        items: ["Vue.js", "React.js", "Next.js", "Bootstrap"],
+      },
+    ],
   },
   {
     id: "databases",
-    icon: "database",
     title: {
       id: "Basis Data & Penyimpanan",
       en: "Databases & Storage",
@@ -166,13 +156,11 @@ export const skillGroups: SkillGroup[] = [
       "MySQL",
       "MongoDB",
       "Redis",
-      "Object / Cloud Bucket Storage",
-      "AWS S3",
+      "Object/Cloud Bucket Storage",
     ],
   },
   {
     id: "integrations",
-    icon: "network",
     title: {
       id: "Integrasi & Layanan API",
       en: "API & System Integrations",
@@ -180,30 +168,47 @@ export const skillGroups: SkillGroup[] = [
     items: [
       "RESTful API Services",
       "Microservices Architecture",
-      "WS PDDIKTI & Neo Feeder",
-      "Microsoft LDAP SSO",
-      "OAuth / Social Auth",
+      "WS PDDIKTI & Neo Feeder Integration",
+      "Microsoft LDAP Authentication",
       "Telegram Bot API",
       "Quran REST API",
+      "Media Sosial / OAuth",
     ],
   },
   {
     id: "tools",
-    icon: "wrench",
     title: {
-      id: "DevOps, Tools & Sistem Akademik",
-      en: "DevOps, Tools & Academic Systems",
+      id: "Tools, Sistem & Aplikasi Akademik",
+      en: "Tools, DevOps & Academic Systems",
     },
     items: [
-      "Docker",
-      "CI/CD Pipelines",
       "GitHub / GitLab",
-      "Nginx / Apache",
-      "SIAKAD & SISTER",
-      "SLiMS & PIN Ijazah",
+      "SLiMS (Senayan Library Management System)",
+      "SISTER",
+      "SIAKAD",
+      "PIN Ijazah",
       "Tableau",
-      "Jupyter / Scikit-Learn (NLP & ML)",
-      "Bruno & Postman",
+      "Jupyter Notebook / Scikit-Learn (NLP & Machine Learning)",
+      "Docker",
+      "VS Code",
+      "Bruno",
+      "Postman",
+      "Nginx/Apache",
+      "AWS S3 / Cloud Bucket Storage",
+    ],
+  },
+  {
+    id: "competencies",
+    title: {
+      id: "Kompetensi Inti",
+      en: "Core Competencies",
+    },
+    items: [
+      "Full-Stack Web Development",
+      "Back-End Core API Development",
+      "Database Architecture & Optimization",
+      "System Debugging & Testing",
+      "Digital Transformation & Automated Workflows",
     ],
   },
 ];
@@ -218,7 +223,7 @@ export const experiences: ExperienceItem[] = [
     organization: "Universitas Internasional Batam (UIB)",
     period: "2025 – 2026",
     type: { id: "Full-Time", en: "Full-Time" },
-    location: "Batam / Remote",
+    location: "Batam",
     tech: [
       "Golang",
       "Laravel",
@@ -233,12 +238,12 @@ export const experiences: ExperienceItem[] = [
     highlights: [
       {
         title: {
-          id: "Pengembangan Back-End Core API MyPortal, Sim-ITC, Sim-Career, Dashboard Yudisium & Website Profil (Golang)",
+          id: "Pengembangan Back-End Core API MyPortal, Sim-ITC, Sim-Career, Dashboard Yudisium, Website Profil (Golang)",
           en: "Back-End Core API Development for MyPortal, Sim-ITC, Sim-Career, Graduation Dashboard & Profile Website (Golang)",
         },
         description: {
-          id: "Merancang dan membangun core microservices API menggunakan Golang, MySQL, dan MongoDB sebagai fondasi utama untuk memproses pertukaran data performa tinggi (high-throughput) antar-portal dan aplikasi internal universitas.",
-          en: "Architected and built core microservices APIs using Golang, MySQL, and MongoDB as the primary backbone for high-throughput data exchange across university portals and internal applications.",
+          id: "Merancang dan membangun core microservices API menggunakan Golang, MySQL, dan MongoDB sebagai fondasi utama MyPortal, Sim-ITC, Sim-Career, Dashboard Yudisium, dan Website Profil API untuk memproses pertukaran data performa tinggi (high-throughput) antar-portal dan aplikasi internal universitas.",
+          en: "Architected and built core microservices APIs using Golang, MySQL, and MongoDB as the main backbone of MyPortal, Sim-ITC, Sim-Career, Graduation Dashboard, and Profile Website APIs for high-throughput data exchange across university portals and internal systems.",
         },
       },
       {
@@ -247,7 +252,7 @@ export const experiences: ExperienceItem[] = [
           en: "Academic Web Ecosystem Architecture & Maintenance",
         },
         description: {
-          id: "Merancang, mendokumentasikan, dan merawat ekosistem modul web akademik internal secara end-to-end menggunakan arsitektur modern berbasis Golang, Laravel, Next.js, MongoDB, dan Redis.",
+          id: "Merancang, mendokumentasikan, dan merawat ekosistem modul web akademik internal secara end-to-end menggunakan kombinasi arsitektur modern berbasis Golang, Laravel, Next.js, MongoDB, dan Redis.",
           en: "Designed, documented, and maintained internal academic web modules end-to-end using a modern stack combining Golang, Laravel, Next.js, MongoDB, and Redis.",
         },
       },
@@ -257,18 +262,18 @@ export const experiences: ExperienceItem[] = [
           en: "Centralized Security & Storage Management",
         },
         description: {
-          id: "Mengimplementasikan otentikasi tersentralisasi berbasis Microsoft LDAP serta mengintegrasikan manajemen penyimpanan file berbasis Object Bucket Storage pada platform pengarsipan digital (Paperbank).",
-          en: "Implemented centralized authentication with Microsoft LDAP and integrated Object Bucket Storage file management into the university's digital archiving platform (Paperbank).",
+          id: "Mengimplementasikan sistem otentikasi tersentralisasi berbasis Microsoft LDAP dan mengintegrasikan manajemen penyimpanan file berbasis Object Bucket Storage pada platform pengarsipan digital (Paperbank).",
+          en: "Implemented centralized authentication via Microsoft LDAP and integrated Object Bucket Storage file management into the digital archiving platform (Paperbank).",
         },
       },
       {
         title: {
           id: "Otomasi CI/CD & Deployment",
-          en: "CI/CD Automation & Containerized Deployment",
+          en: "CI/CD Automation & Deployment",
         },
         description: {
           id: "Mengimplementasikan CI/CD pipeline dan mengelola deployment aplikasi berbasis Docker container untuk mengotomatiskan proses rilis serta efisiensi distribusi server.",
-          en: "Built CI/CD pipelines and managed Docker container deployments to automate release workflows and optimize server distribution.",
+          en: "Implemented CI/CD pipelines and managed Docker container deployments to automate release cycles and streamline server distribution.",
         },
       },
       {
@@ -278,7 +283,7 @@ export const experiences: ExperienceItem[] = [
         },
         description: {
           id: "Mengembangkan modul integrasi pangkalan data perguruan tinggi berbasis WS PDDIKTI & Neo Feeder untuk mengotomatiskan sinkronisasi data civitas akademika secara real-time dan akurat.",
-          en: "Developed higher-education database synchronization modules using WS PDDIKTI & Neo Feeder to automate real-time, accurate academic data reporting.",
+          en: "Developed higher-education database integration modules using WS PDDIKTI & Neo Feeder to automate real-time, accurate academic data synchronization.",
         },
       },
     ],
@@ -292,7 +297,7 @@ export const experiences: ExperienceItem[] = [
     organization: "Pemerintah Kota Pekanbaru",
     period: "2024 – 2025",
     type: { id: "Project-Based", en: "Project-Based" },
-    location: "Pekanbaru, Riau",
+    location: "Pekanbaru",
     tech: ["Laravel", "React.js", "Python", "RESTful API", "CI/CD", "MySQL"],
     highlights: [
       {
@@ -301,8 +306,8 @@ export const experiences: ExperienceItem[] = [
           en: "Public Service & Decision Support System (DSS) Development",
         },
         description: {
-          id: "Mengembangkan aplikasi web sistem pendukung keputusan (Decision Support System) dan manajemen pelayanan publik menggunakan Laravel, React.js, dan Python untuk meningkatkan efisiensi operasional instansi.",
-          en: "Built web-based Decision Support Systems (DSS) and public service management platforms using Laravel, React.js, and Python to streamline agency operations.",
+          id: "Mengembangkan aplikasi web sistem pendukung keputusan (Decision Support System) dan manajemen pelayanan publik menggunakan Laravel, React.js, dan Python untuk meningkatkan efisiensi operasional dan kualitas layanan instansi secara digital.",
+          en: "Developed web-based Decision Support Systems (DSS) and public service management platforms using Laravel, React.js, and Python to improve operational efficiency and digital service quality.",
         },
       },
       {
@@ -311,8 +316,8 @@ export const experiences: ExperienceItem[] = [
           en: "API Architecture & CI/CD Automation",
         },
         description: {
-          id: "Merancang skema basis data relasional, membangun RESTful API, serta menyusun alur pengujian dan pembaruan kode otomatis melalui CI/CD pipeline guna menjamin integritas data antar-modul.",
-          en: "Designed relational database schemas, built RESTful APIs, and established automated testing and deployment pipelines to ensure cross-module data integrity.",
+          id: "Merancang skema basis data relasional, membangun RESTful API, serta menyusun alur pengujian dan pembaruan kode otomatis melalui CI/CD pipeline untuk menjamin integritas data antar-modul.",
+          en: "Designed relational database schemas, built RESTful APIs, and configured automated testing and deployment pipelines via CI/CD to maintain cross-module data integrity.",
         },
       },
       {
@@ -322,7 +327,7 @@ export const experiences: ExperienceItem[] = [
         },
         description: {
           id: "Menggunakan Python untuk pengolahan data otomatis dan pembuatan skrip analitis guna mendukung pengambilan keputusan berbasis data bagi staf instansi.",
-          en: "Leveraged Python for automated data processing and analytical scripting to empower data-driven decision-making for municipal staff.",
+          en: "Used Python for automated data processing and analytical scripting to support data-driven decision-making for municipal staff.",
         },
       },
       {
@@ -331,8 +336,8 @@ export const experiences: ExperienceItem[] = [
           en: "Quality Assurance & Technical Documentation",
         },
         description: {
-          id: "Melakukan pengujian sistem menyeluruh, identifikasi dan perbaikan bug, serta menyusun dokumentasi teknis dan panduan penggunaan untuk mempermudah adopsi oleh pengguna.",
-          en: "Conducted end-to-end system testing, resolved defects, and authored comprehensive technical documentation and user manuals for smooth adoption.",
+          id: "Melakukan pengujian sistem (system testing) secara menyeluruh, identifikasi dan perbaikan bug, serta menyusun dokumentasi teknis dan panduan penggunaan aplikasi untuk mempermudah adopsi teknologi oleh staf instansi.",
+          en: "Performed thorough system testing, bug resolution, and prepared technical documentation and user guides to ease software adoption across agency staff.",
         },
       },
     ],
@@ -346,7 +351,7 @@ export const experiences: ExperienceItem[] = [
     organization: "Akademi Kebidanan Sempena Negeri Pekanbaru",
     period: "2021 – 2023",
     type: { id: "Full-Time", en: "Full-Time" },
-    location: "Pekanbaru, Riau",
+    location: "Pekanbaru",
     tech: [
       "CodeIgniter 4",
       "Telegram Bot API",
@@ -360,11 +365,11 @@ export const experiences: ExperienceItem[] = [
       {
         title: {
           id: "Analisis Kebutuhan Sistem & Perencanaan IT (System Analyst)",
-          en: "Systems Analysis & IT Planning",
+          en: "System Requirement Analysis & IT Planning",
         },
         description: {
-          id: "Melakukan analisis kebutuhan sistem, merancang alur kerja digitalisasi akademik, serta menyusun spesifikasi teknis untuk pengembangan aplikasi internal kampus.",
-          en: "Conducted system requirement analysis, designed academic digitalization workflows, and authored technical specifications for internal campus apps.",
+          id: "Melakukan analisis kebutuhan sistem (system requirement analysis), merancang alur kerja digitalisasi akademik, serta menyusun spesifikasi teknis untuk pengembangan aplikasi internal kampus.",
+          en: "Conducted system requirement analysis, designed academic digitalization workflows, and authored technical specifications for internal campus applications.",
         },
       },
       {
@@ -374,17 +379,17 @@ export const experiences: ExperienceItem[] = [
         },
         description: {
           id: "Mengembangkan Sistem Informasi Akademik (SIAKAD) dan membangun aplikasi pengumuman penilaian ujian berbasis CodeIgniter 4 yang terintegrasi otomatis dengan Telegram Bot API untuk distribusi nilai real-time.",
-          en: "Developed the Academic Information System (SIAKAD) and a CodeIgniter 4 exam results portal integrated with Telegram Bot API for real-time grade notifications.",
+          en: "Developed the Academic Information System (SIAKAD) and a CodeIgniter 4 exam grading announcement portal automatically integrated with Telegram Bot API for real-time grade distribution.",
         },
       },
       {
         title: {
           id: "Manajemen CI/CD & Infrastruktur Server",
-          en: "CI/CD & Campus Server Infrastructure",
+          en: "CI/CD & Server Infrastructure Management",
         },
         description: {
-          id: "Mengelola administrasi server kampus, otomatisasi pemeliharaan kode (CI/CD), pemeliharaan basis data MySQL, serta prosedur backup dan keamanan jaringan.",
-          en: "Administered campus servers, automated code deployments (CI/CD), maintained MySQL databases, and enforced backup and network security protocols.",
+          id: "Mengelola administrasi server kampus, mengimplementasikan otomatisasi pemeliharaan kode (CI/CD), pemeliharaan basis data (MySQL), serta prosedur backup dan keamanan jaringan.",
+          en: "Managed campus server administration, automated code maintenance (CI/CD), MySQL database maintenance, backup procedures, and network security.",
         },
       },
       {
@@ -394,17 +399,17 @@ export const experiences: ExperienceItem[] = [
         },
         description: {
           id: "Bertanggung jawab penuh atas pengelolaan data akademik, sinkronisasi database, dan pelaporan berkala pada portal nasional (WS PDDIKTI Feeder, SISTER, dan PIN Ijazah).",
-          en: "Owned full academic data governance, database synchronization, and periodic reporting across national portals (WS PDDIKTI Feeder, SISTER, and PIN Ijazah).",
+          en: "Owned academic data management, database synchronization, and periodic reporting on national portals (WS PDDIKTI Feeder, SISTER, and PIN Ijazah).",
         },
       },
       {
         title: {
           id: "Digitalisasi Perpustakaan (SLiMS) & Operasional Akademik",
-          en: "Library Digitalization (SLiMS) & Academic IT Operations",
+          en: "Library Digitalization (SLiMS) & Academic IT Support",
         },
         description: {
-          id: "Mengonfigurasi dan mengustomisasi sistem perpustakaan digital SLiMS, mengelola administrasi perkuliahan, serta memberikan dukungan IT harian.",
-          en: "Configured and customized the SLiMS digital library system, supported academic administration, and delivered daily campus IT support.",
+          id: "Mengonfigurasi dan melakukan kustomisasi sistem perpustakaan digital SLiMS, mengelola administrasi perkuliahan, serta memberikan dukungan teknis (IT Support) harian untuk operasional kampus.",
+          en: "Configured and customized the SLiMS digital library system, supported lecture administration, and provided daily campus IT support.",
         },
       },
     ],
@@ -418,7 +423,7 @@ export const experiences: ExperienceItem[] = [
     organization: "SMK 5 Agustus Pekanbaru",
     period: "2020 – 2021",
     type: { id: "Full-Time", en: "Full-Time" },
-    location: "Pekanbaru, Riau",
+    location: "Pekanbaru",
     tech: ["CodeIgniter 3", "JIBAS", "LAN/Wi-Fi", "CBT Server", "CI/CD"],
     highlights: [
       {
@@ -427,8 +432,8 @@ export const experiences: ExperienceItem[] = [
           en: "Integrated Academic System (CodeIgniter & JIBAS)",
         },
         description: {
-          id: "Merancang dan mengembangkan sistem informasi akademik berbasis CodeIgniter 3 yang terintegrasi langsung dengan platform JIBAS untuk mengotomatiskan rekapitulasi nilai, absensi, dan administrasi siswa.",
-          en: "Built a CodeIgniter 3 academic information system directly integrated with JIBAS to automate grade recaps, attendance, and student administration.",
+          id: "Merancang dan mengembangkan aplikasi sistem informasi akademik berbasis CodeIgniter (CI3) yang terintegrasi langsung dengan platform JIBAS (Jaringan Informasi Bersama Antar Sekolah) untuk mengotomatiskan rekapitulasi data nilai, absensi, dan administrasi siswa secara efisien.",
+          en: "Designed and developed a CodeIgniter 3 academic information system directly integrated with JIBAS to automate student grade recaps, attendance, and school administration.",
         },
       },
       {
@@ -437,8 +442,8 @@ export const experiences: ExperienceItem[] = [
           en: "IT Infrastructure & Computer Lab Management",
         },
         description: {
-          id: "Memimpin pengelolaan jaringan (LAN/Wi-Fi), server internal, serta perangkat keras/lunak lab komputer untuk kelancaran operasional harian dan Ujian Berbasis Komputer (CBT).",
-          en: "Led school-wide LAN/Wi-Fi networking, internal servers, and computer laboratory operations ensuring zero-downtime Computer-Based Tests (CBT).",
+          id: "Memimpin pengelolaan seluruh jaringan (LAN/Wi-Fi), server internal, serta perangkat keras/lunak di laboratorium komputer guna memastikan kelancaran dan kestabilan sistem selama operasional harian dan Ujian Berbasis Komputer (CBT).",
+          en: "Led management of school-wide LAN/Wi-Fi networks, internal servers, and computer lab hardware/software for smooth daily operations and Computer-Based Tests (CBT).",
         },
       },
       {
@@ -447,18 +452,28 @@ export const experiences: ExperienceItem[] = [
           en: "Workflow Automation & CI/CD Deployment",
         },
         description: {
-          id: "Mengintegrasikan pembaruan aplikasi dan otomatisasi deployment sederhana (CI/CD) guna mempercepat alur pemeliharaan sistem sekolah.",
-          en: "Implemented streamlined CI/CD deployment workflows to accelerate maintenance and updates of school software systems.",
+          id: "Mengintegrasikan proses pembaruan aplikasi dan otomatisasi deployment sederhana (CI/CD) untuk mempercepat alur pemeliharaan sistem sekolah.",
+          en: "Integrated automated application updates and lightweight CI/CD deployments to speed up school system maintenance.",
         },
       },
       {
         title: {
           id: "Perencanaan Kurikulum & Pengajaran TIK",
-          en: "ICT Curriculum Design & Teaching",
+          en: "ICT Curriculum Planning & Teaching",
         },
         description: {
-          id: "Menyusun modul pembelajaran praktis dan mengajar mata pelajaran TIK/Komputer guna meningkatkan keterampilan teknis siswa di bidang teknologi informasi.",
-          en: "Created hands-on learning modules and taught ICT/Computer courses to strengthen students' practical technology competencies.",
+          id: "Menyusun modul pembelajaran praktis dan mengajar mata pelajaran TIK/Komputer untuk meningkatkan kompetensi dan keterampilan teknis siswa di bidang teknologi informasi.",
+          en: "Developed practical learning modules and taught ICT/Computer classes to build students' technical proficiency.",
+        },
+      },
+      {
+        title: {
+          id: "Digitalisasi Administrasi & Support",
+          en: "Administration Digitalization & IT Support",
+        },
+        description: {
+          id: "Mengoptimalkan alur kerja administrasi sekolah berbasis IT serta melakukan troubleshooting jaringan dan sistem secara berkesinambungan untuk mendukung efisiensi kerja staf dan guru.",
+          en: "Optimized IT-based school administrative workflows and provided ongoing network and system troubleshooting for staff and teachers.",
         },
       },
     ],
@@ -472,7 +487,7 @@ export const experiences: ExperienceItem[] = [
     organization: "Universitas Islam Riau (UIR) Pekanbaru",
     period: "2019 – 2020",
     type: { id: "Akademik", en: "Academic" },
-    location: "Pekanbaru, Riau",
+    location: "Pekanbaru",
     tech: ["Algorithms", "Data Structures", "Code Review", "Programming Lab"],
     highlights: [
       {
@@ -481,28 +496,38 @@ export const experiences: ExperienceItem[] = [
           en: "Computer Lab Instruction",
         },
         description: {
-          id: "Memimpin dan mengajar sesi praktikum langsung di laboratorium komputer untuk mata kuliah Pemrograman dan Teknologi Informasi bagi mahasiswa Teknik Informatika.",
-          en: "Led and instructed hands-on programming and information technology laboratory sessions for undergraduate Informatics Engineering students.",
+          id: "Memimpin dan mengajar sesi praktikum secara langsung di laboratorium komputer untuk mata kuliah Pemrograman dan Teknologi Informasi bagi mahasiswa Teknik Informatika.",
+          en: "Led and instructed hands-on computer laboratory sessions for Programming and Information Technology courses for Informatics Engineering undergraduates.",
         },
       },
       {
         title: {
           id: "Pendampingan Logika Pemrograman & Algoritma",
-          en: "Algorithm & Debugging Mentorship",
+          en: "Programming Logic & Algorithm Mentorship",
         },
         description: {
-          id: "Membimbing mahasiswa dalam pemahaman logika algoritma, problem solving, struktur data, serta teknik debugging kode.",
-          en: "Mentored students on algorithmic thinking, problem-solving, data structures, and systematic code debugging.",
+          id: "Membimbing mahasiswa dalam pemahaman logika algoritma, problem solving, struktur data, serta teknik debugging kode untuk menyelesaikan studi kasus pemrograman.",
+          en: "Mentored students in algorithmic logic, problem solving, data structures, and debugging techniques for programming case studies.",
         },
       },
       {
         title: {
-          id: "Evaluasi, Code Review & Administrasi Akademik",
-          en: "Code Review, Evaluation & Academic Administration",
+          id: "Evaluasi & Penilaian Tugas Teknis",
+          en: "Technical Assignment Evaluation & Code Review",
         },
         description: {
-          id: "Melakukan evaluasi, code review, penilaian proyek praktikum, serta membantu dosen dalam penyusunan materi dan pengolahan nilai mahasiswa.",
-          en: "Conducted code reviews, graded practical assignments and projects, and assisted faculty with lab curriculum materials and grade administration.",
+          id: "Melakukan evaluasi, code review, dan penilaian terhadap tugas praktikum serta proyek pemrograman mahasiswa guna memastikan pemahaman konsep teknis secara menyeluruh.",
+          en: "Evaluated, code-reviewed, and graded lab assignments and student programming projects to ensure thorough technical comprehension.",
+        },
+      },
+      {
+        title: {
+          id: "Pengolahan Data & Administrasi Akademik",
+          en: "Academic Data Processing & Administration",
+        },
+        description: {
+          id: "Membantu dosen dalam penyusunan materi praktikum, pengolahan data nilai mahasiswa, serta pengarsipan dokumentasi kegiatan pembelajaran laboratorium.",
+          en: "Assisted faculty with lab curriculum materials, student grade processing, and archiving laboratory teaching records.",
         },
       },
     ],
@@ -516,7 +541,7 @@ export const experiences: ExperienceItem[] = [
     organization: "PT. Tensai NS Teknologi Indonesia",
     period: "2018 – 2019",
     type: { id: "Project-Based", en: "Project-Based" },
-    location: "Pekanbaru, Riau",
+    location: "Pekanbaru",
     tech: ["PHP", "JavaScript", "Python", "Sencha", "Bootstrap", "MySQL", "CI/CD"],
     highlights: [
       {
@@ -525,18 +550,28 @@ export const experiences: ExperienceItem[] = [
           en: "Web Application Development & Customization",
         },
         description: {
-          id: "Merancang, membangun, dan mengustomisasi aplikasi web menggunakan PHP, JavaScript, HTML5/CSS3, Sencha, Python, dan MySQL sesuai kebutuhan bisnis klien.",
-          en: "Designed, developed, and customized client web applications using PHP, JavaScript, HTML5/CSS3, Sencha, Python, and MySQL.",
+          id: "Merancang, membangun, dan melakukan kustomisasi aplikasi web menggunakan PHP, JavaScript, HTML5/CSS3, Sencha, Python, dan MySQL sesuai requirements teknis dan kebutuhan bisnis klien.",
+          en: "Designed, built, and customized web applications using PHP, JavaScript, HTML5/CSS3, Sencha, Python, and MySQL aligned with client business and technical requirements.",
         },
       },
       {
         title: {
-          id: "Optimasi Query Database & UI/UX",
-          en: "Database Query & UI/UX Optimization",
+          id: "Pemeliharaan Kode & Optimasi UI/UX",
+          en: "Code Maintenance & UI/UX Optimization",
         },
         description: {
-          id: "Mengoptimalkan skema basis data dan query MySQL untuk kecepatan pemrosesan data serta menyempurnakan antarmuka responsif berbasis Bootstrap.",
-          en: "Tuned MySQL database schemas and queries for faster throughput while refining responsive Bootstrap-based user interfaces.",
+          id: "Melakukan code maintenance, perbaikan bug secara berkala, serta mengoptimalkan antarmuka (UI/UX) berbasis Bootstrap agar aplikasi responsif dan user-friendly di berbagai perangkat.",
+          en: "Performed periodic code maintenance, bug fixing, and Bootstrap-based UI/UX optimization for responsive, user-friendly cross-device experiences.",
+        },
+      },
+      {
+        title: {
+          id: "Optimasi Query & Performa Database",
+          en: "Query & Database Performance Optimization",
+        },
+        description: {
+          id: "Mengoptimalkan skema basis data dan query MySQL untuk meningkatkan kecepatan pemrosesan data serta efisiensi performa aplikasi.",
+          en: "Optimized MySQL database schemas and queries to accelerate data processing and improve application performance.",
         },
       },
       {
@@ -545,8 +580,8 @@ export const experiences: ExperienceItem[] = [
           en: "Testing, Bug Fixing & CI/CD Integration",
         },
         description: {
-          id: "Menerapkan alur otomatisasi build/testing (CI/CD) serta debugging menyeluruh sebelum modul dirilis ke lingkungan produksi.",
-          en: "Established automated build/testing (CI/CD) routines and performed thorough debugging prior to production releases.",
+          id: "Menerapkan alur otomatisasi build/testing (CI/CD) serta debugging menyeluruh sebelum modul dideploy ke lingkungan produksi.",
+          en: "Implemented automated build/testing workflows (CI/CD) and comprehensive debugging prior to production deployments.",
         },
       },
     ],
@@ -555,21 +590,30 @@ export const experiences: ExperienceItem[] = [
 
 export const projects: ProjectItem[] = [
   {
-    id: "api-myportal",
+    id: "pos-sparepart",
     title: {
-      id: "API Services MyPortal",
-      en: "MyPortal Core API Services",
+      id: "Sistem Point of Sale (POS) & Manajemen Gudang Spare Part Mobil",
+      en: "Automotive Spare Parts POS & Warehouse Management System",
     },
-    category: "enterprise",
-    highlightMetric: {
-      id: "High-Throughput Go Microservice",
-      en: "High-Throughput Go Microservice",
-    },
+    category: "pos",
     summary: {
-      id: "Layanan microservice RESTful API backend berperforma tinggi untuk pengelolaan data portal universitas, otentikasi terpusat Microsoft LDAP, dan manajemen direktori penyimpanan berkas berbasis bucket.",
-      en: "High-performance backend RESTful microservice API managing university portal data exchange, centralized Microsoft LDAP authentication, and bucket-backed file directory storage.",
+      id: "Merancang dan membangun aplikasi POS berbasis web untuk operasional ritel spare part, mencakup manajemen transaksi penjualan, pencatatan Purchase Order (PO), Goods Receipt (GR), supplier, pengontrolan stok inventaris real-time, serta rekapitulasi laporan keuangan harian.",
+      en: "Designed and built a web-based POS for automotive spare parts retail covering sales transactions, Purchase Orders (PO), Goods Receipts (GR), supplier records, real-time inventory control, and daily financial reporting.",
     },
-    tech: ["Golang", "MongoDB", "Microsoft LDAP", "Bucket Storage"],
+    tech: ["PHP", "Laravel", "Vue.js", "JavaScript", "Bootstrap", "MySQL", "Docker", "VPS", "Cloudflare"],
+  },
+  {
+    id: "pos-optik",
+    title: {
+      id: "Sistem Point of Sale (POS) & Manajemen Inventaris Optik",
+      en: "Optical Retail POS & Inventory Management System",
+    },
+    category: "pos",
+    summary: {
+      id: "Merancang dan membangun aplikasi POS berbasis web untuk operasional ritel optik, mencakup manajemen transaksi penjualan, pencatatan resep kacamata/lensa pelanggan, pengontrolan stok inventaris real-time, serta rekapitulasi laporan keuangan harian.",
+      en: "Designed and built a web-based POS for optical retail stores covering sales transactions, customer lens/eyewear prescriptions, real-time inventory tracking, and daily financial recaps.",
+    },
+    tech: ["PHP", "Laravel", "JavaScript", "Bootstrap", "MySQL", "Docker", "VPS", "Cloudflare"],
   },
   {
     id: "ws-pddikti",
@@ -578,81 +622,48 @@ export const projects: ProjectItem[] = [
       en: "WS PDDIKTI & Neo Feeder Integration",
     },
     category: "enterprise",
-    highlightMetric: {
-      id: "Real-Time Kemendikbud Sync",
-      en: "Real-Time National Data Sync",
-    },
     summary: {
-      id: "Sistem sinkronisasi pangkalan data perguruan tinggi dengan Web Services Neo Feeder Kemendikbud, dilengkapi otentikasi Microsoft LDAP, caching Redis, serta arsitektur RESTful API berbasis container Docker.",
-      en: "Higher-education database synchronization platform connected to Kemendikbud's Neo Feeder Web Services, featuring Microsoft LDAP SSO, Redis caching, and containerized Docker deployment.",
+      id: "Sistem sinkronisasi pangkalan data perguruan tinggi dengan Web Services Neo Feeder Kemendikbud. Dilengkapi fitur otentikasi Microsoft LDAP dan Redis caching, serta layanan microservice RESTful API backend berperforma tinggi untuk pengelolaan data portal dan direktori berkas.",
+      en: "Higher-education database synchronization system connected to Kemendikbud's Neo Feeder Web Services, featuring Microsoft LDAP authentication, Redis caching, and a high-performance RESTful backend API.",
     },
     tech: ["PHP", "Laravel", "JavaScript", "Redis", "LDAP", "Neo Feeder API", "Docker"],
+  },
+  {
+    id: "api-myportal",
+    title: {
+      id: "API Services MyPortal",
+      en: "API Services MyPortal",
+    },
+    category: "enterprise",
+    summary: {
+      id: "Layanan microservice RESTful API backend berperforma tinggi untuk pengelolaan data portal, otentikasi Microsoft LDAP, dan manajemen direktori penyimpanan berkas.",
+      en: "High-performance backend RESTful microservice API for portal data management, Microsoft LDAP authentication, and bucket-based file storage.",
+    },
+    tech: ["Go (Golang)", "MongoDB", "Microsoft LDAP", "Bucket File"],
   },
   {
     id: "paperbank",
     title: {
       id: "Paperbank & Management File",
-      en: "Paperbank Digital Document Repository",
+      en: "Paperbank & Management File",
     },
     category: "enterprise",
-    highlightMetric: {
-      id: "SSO LDAP + Cloud Bucket",
-      en: "SSO LDAP + Cloud Bucket",
-    },
     summary: {
-      id: "Sistem repositori dokumen digital perkantoran dan akademik yang mengintegrasikan keamanan login Single Sign-On (SSO) Microsoft LDAP dan manajemen penyimpanan Cloud Bucket Storage.",
-      en: "Enterprise and academic digital document repository integrating Microsoft LDAP Single Sign-On (SSO) security with scalable Cloud Bucket Storage.",
+      id: "Sistem repositori dokumen digital perkantoran/akademik yang mengintegrasikan keamanan login SSO Microsoft LDAP dan penyimpanan cloud bucket.",
+      en: "Office and academic digital document repository integrating Microsoft LDAP Single Sign-On (SSO) security and cloud bucket storage.",
     },
-    tech: ["Laravel", "JavaScript", "Microsoft LDAP", "Cloud Bucket Storage"],
-  },
-  {
-    id: "pos-sparepart",
-    title: {
-      id: "Sistem POS & Manajemen Gudang Spare Part Mobil",
-      en: "Automotive Spare Parts POS & Warehouse System",
-    },
-    category: "pos",
-    highlightMetric: {
-      id: "PO, GR & Real-Time Inventory",
-      en: "PO, GR & Real-Time Inventory",
-    },
-    summary: {
-      id: "Aplikasi Point of Sale (POS) dan manajemen gudang berbasis web untuk ritel spare part mobil, mencakup transaksi penjualan, Purchase Order (PO), Goods Receipt (GR), manajemen supplier, kontrol stok real-time, serta rekap laporan keuangan harian.",
-      en: "Web-based POS and warehouse management suite for automotive spare parts retail, covering sales transactions, Purchase Orders (PO), Goods Receipts (GR), supplier tracking, real-time inventory control, and daily financial reporting.",
-    },
-    tech: ["PHP", "Laravel", "Vue.js", "Bootstrap", "MySQL", "Docker", "VPS", "Cloudflare"],
-  },
-  {
-    id: "pos-optik",
-    title: {
-      id: "Sistem POS & Manajemen Inventaris Optik",
-      en: "Optical Retail POS & Inventory System",
-    },
-    category: "pos",
-    highlightMetric: {
-      id: "Prescription & Stock Tracking",
-      en: "Prescription & Stock Tracking",
-    },
-    summary: {
-      id: "Aplikasi POS berbasis web untuk operasional ritel optik yang menangani transaksi penjualan, pencatatan resep kacamata/lensa pelanggan, pengontrolan stok inventaris real-time, serta rekapitulasi laporan keuangan harian.",
-      en: "Web-based POS tailored for optical retail stores, managing customer lens/eyewear prescriptions, sales workflows, real-time stock control, and automated daily revenue summaries.",
-    },
-    tech: ["PHP", "Laravel", "JavaScript", "Bootstrap", "MySQL", "Docker", "VPS", "Cloudflare"],
+    tech: ["Laravel", "JavaScript", "LDAP", "Cloud Bucket Storage"],
   },
   {
     id: "bitas-q",
     title: {
       id: "Sistem BITAS-Q & SIM Tahfidz Al-Qur'an",
-      en: "BITAS-Q & Tahfidz Al-Qur'an Management System",
+      en: "BITAS-Q & SIM Tahfidz Al-Qur'an",
     },
     category: "academic",
-    highlightMetric: {
-      id: "Quran REST API Integration",
-      en: "Quran REST API Integration",
-    },
     summary: {
-      id: "Aplikasi pengawasan dan manajemen program Bina Pribadi Islam, Tahfidz, Tahsin, serta Sertifikasi Al-Qur'an yang terintegrasi secara langsung dengan layanan Quran REST API.",
-      en: "Monitoring and management platform for Islamic personal mentoring, Tahfidz, Tahsin, and Qur'an certification programs directly integrated with the Quran REST API.",
+      id: "Aplikasi pengawasan program Bina Pribadi Islam, Tahfidz, Tahsin, dan Sertifikasi Al-Qur'an terintegrasi dengan API Quran Service.",
+      en: "Monitoring application for Islamic personal mentoring, Tahfidz, Tahsin, and Qur'an certification programs integrated with the Quran REST API.",
     },
     tech: ["Laravel", "CodeIgniter 4", "Bootstrap", "Quran REST API"],
   },
@@ -660,33 +671,25 @@ export const projects: ProjectItem[] = [
     id: "nlp-quran",
     title: {
       id: "Text Mining & NLP Al-Qur'an (Research Project)",
-      en: "Al-Qur'an Text Mining & NLP (Research Project)",
+      en: "Text Mining & NLP Al-Qur'an (Research Project)",
     },
     category: "ai",
-    highlightMetric: {
-      id: "LSA, TF-IDF & Levenshtein",
-      en: "LSA, TF-IDF & Levenshtein",
-    },
     summary: {
-      id: "Sistem pengelompokan tematik teks Al-Qur'an berbasis Latent Semantic Analysis (LSA) & TF-IDF serta perbaikan kata tidak baku otomatis menggunakan metode Levenshtein Distance.",
-      en: "Thematic clustering system for Qur'anic texts powered by Latent Semantic Analysis (LSA) & TF-IDF, paired with automatic spelling normalization using Levenshtein Distance.",
+      id: "Sistem pengelompokan tematik Al-Qur'an (LSA & TF-IDF) dan perbaikan kata tidak baku otomatis menggunakan metode Levenshtein Distance.",
+      en: "Thematic clustering system for Qur'anic texts (LSA & TF-IDF) with automatic non-standard word normalization using Levenshtein Distance.",
     },
     tech: ["Python", "Jupyter Notebook", "Scikit-Learn", "NLTK"],
   },
   {
     id: "dss-knn",
     title: {
-      id: "Sistem Pendukung Keputusan (Metode KNN)",
-      en: "Social Aid Decision Support System (KNN Method)",
+      id: "Sistem Pendukung Keputusan (KNN Method)",
+      en: "Decision Support System (KNN Method)",
     },
     category: "ai",
-    highlightMetric: {
-      id: "K-Nearest Neighbors Classifier",
-      en: "K-Nearest Neighbors Classifier",
-    },
     summary: {
-      id: "Aplikasi penentu kelayakan penerima bantuan sosial/pangan non-tunai berbasis algoritma K-Nearest Neighbors (KNN) untuk meningkatkan akurasi dan objektivitas penyaluran bantuan.",
-      en: "Decision support application determining eligibility for non-cash food and social assistance programs using the K-Nearest Neighbors (KNN) algorithm for accurate distribution.",
+      id: "Aplikasi penentu penerima bantuan sosial/pangan non-tunai berbasis algoritma K-Nearest Neighbors untuk akurasi penyaluran.",
+      en: "Application determining eligibility for non-cash food and social assistance programs powered by the K-Nearest Neighbors (KNN) algorithm.",
     },
     tech: ["PHP", "CodeIgniter", "JavaScript", "Bootstrap", "MySQL"],
   },
@@ -696,91 +699,81 @@ export const certifications: CertificationItem[] = [
   {
     id: "excel-office",
     title: "Pelatihan Office Management Application & Laporan Interaktif Microsoft Excel",
-    category: { id: "Produktivitas & Pelaporan", en: "Productivity & Reporting" },
+    category: { id: "Produktivitas", en: "Productivity" },
   },
   {
     id: "tableau-iot",
     title: "Belajar Dasar Visualisasi Data (Tableau) & Peran Internet of Things (IoT) untuk UMKM",
-    category: { id: "Visualisasi Data & IoT", en: "Data Visualization & IoT" },
+    category: { id: "Visualisasi Data & IoT", en: "Data & IoT" },
   },
   {
     id: "ai-trends",
     title: "The Future Trends of Artificial Intelligence Research in Indonesia",
-    category: { id: "Riset Kecerdasan Buatan", en: "AI Research" },
+    category: { id: "Riset AI", en: "AI Research" },
   },
   {
     id: "mendeley",
     title: "Pelatihan Manajemen Referensi Riset Menggunakan Mendeley",
-    category: { id: "Metodologi Riset", en: "Research Methodology" },
+    category: { id: "Metodologi Riset", en: "Research" },
   },
 ];
 
+/**
+ * TAMBAH FORMAT / SECTION BARU DI SINI!
+ * Cukup tambahkan objek baru ke array `extraSections` di bawah.
+ * Format yang didukung: "bullets" | "paragraph" | "keyValue" | "entries"
+ * Semua yang ditambahkan di sini akan OTOMATIS muncul di:
+ * 1) Tampilan Website
+ * 2) Tampilan Cetak CV (Print)
+ * 3) File Download CV PDF (format ATS)
+ *
+ * Contoh penggunaan (tinggal uncomment & sesuaikan):
+ * {
+ *   id: "bahasa",
+ *   format: "keyValue",
+ *   title: { id: "Bahasa", en: "Languages" },
+ *   items: [
+ *     { label: { id: "Bahasa Indonesia", en: "Indonesian" }, value: { id: "Aktif (Penutur Asli)", en: "Native" } },
+ *     { label: { id: "Bahasa Inggris", en: "English" }, value: { id: "Profesional Kerja", en: "Working Proficiency" } },
+ *   ],
+ * }
+ */
+export const extraSections: CustomSection[] = [];
+
 export const uiCopy = {
   nav: {
-    about: { id: "Tentang", en: "About" },
+    profile: { id: "Profil", en: "Profile" },
     skills: { id: "Keahlian", en: "Skills" },
     experience: { id: "Pengalaman", en: "Experience" },
     projects: { id: "Proyek", en: "Projects" },
     certifications: { id: "Sertifikat", en: "Certifications" },
     contact: { id: "Kontak", en: "Contact" },
-    downloadCv: { id: "Unduh CV", en: "Download CV" },
   },
-  hero: {
-    primaryCta: { id: "Unduh CV (PDF)", en: "Download CV (PDF)" },
-    secondaryCta: { id: "Hubungi Saya", en: "Contact Me" },
-    printCta: { id: "Cetak CV", en: "Print CV" },
-    terminalTitle: { id: "engineer-profile.json", en: "engineer-profile.json" },
+  actions: {
+    downloadPdf: { id: "Unduh PDF (ATS)", en: "Download PDF (ATS)" },
+    downloadingPdf: { id: "Menyiapkan PDF...", en: "Generating PDF..." },
+    printCv: { id: "Cetak CV", en: "Print CV" },
+    copyEmail: { id: "Salin email", en: "Copy email" },
+    emailCopied: { id: "Email disalin", en: "Email copied" },
   },
   sections: {
-    aboutBadge: { id: "Profil & Pendidikan", en: "Profile & Education" },
-    aboutTitle: { id: "Tentang Saya", en: "About Me" },
-    educationTitle: { id: "Pendidikan Formal", en: "Education" },
-    competenciesTitle: { id: "Kompetensi Inti", en: "Core Competencies" },
-
-    skillsBadge: { id: "Stack Teknologi", en: "Tech Stack" },
-    skillsTitle: { id: "Keahlian Teknis", en: "Technical Skills" },
-    skillsSubtitle: {
-      id: "Kombinasi backend performa tinggi, frontend modern, manajemen basis data, hingga integrasi sistem skala nasional.",
-      en: "Combining high-performance backends, modern frontends, database architecture, and national-scale system integrations.",
-    },
-
-    expBadge: { id: "Perjalanan Karier", en: "Career Journey" },
-    expTitle: { id: "Pengalaman Kerja", en: "Work Experience" },
-    expSubtitle: {
-      id: "Rekam jejak lebih dari 6 tahun membangun aplikasi enterprise, pemerintahan, institusi pendidikan, hingga pengajaran.",
-      en: "Over 6 years delivering enterprise platforms, public-sector systems, higher-education ecosystems, and technical instruction.",
-    },
-
-    projBadge: { id: "Portofolio Pilihan", en: "Selected Works" },
-    projTitle: { id: "Proyek Mandiri & Implementasi", en: "Independent Projects" },
-    projSubtitle: {
-      id: "Solusi perangkat lunak nyata dari microservices Golang, integrasi PDDIKTI, sistem POS ritel, hingga riset NLP.",
-      en: "Production software spanning Golang microservices, PDDIKTI integrations, retail POS suites, and NLP research.",
-    },
-
-    certBadge: { id: "Pengembangan Diri", en: "Continuous Learning" },
-    certTitle: { id: "Sertifikat & Pelatihan", en: "Certifications & Training" },
-
-    contactBadge: { id: "Mari Terhubung", en: "Let's Connect" },
-    contactTitle: {
-      id: "Siap Berkolaborasi untuk Sistem Anda Berikutnya?",
-      en: "Ready to Build Your Next System Together?",
-    },
-    contactSubtitle: {
-      id: "Tersedia untuk peran Full Stack / Backend Engineer, konsultasi arsitektur sistem, maupun proyek pengembangan aplikasi.",
-      en: "Available for Full Stack / Backend Engineer roles, system architecture consulting, and end-to-end software delivery.",
-    },
-    copyEmail: { id: "Salin Email", en: "Copy Email" },
-    emailCopied: { id: "Email Tersalin!", en: "Email Copied!" },
-    whatsappLabel: { id: "WhatsApp / Telepon", en: "WhatsApp / Phone" },
-    locationLabel: { id: "Domisili", en: "Location" },
-    footerNote: {
-      id: "Dibangun dengan Next.js Static Export untuk GitHub Pages.",
-      en: "Built with Next.js Static Export for GitHub Pages.",
-    },
+    profile: { id: "Profil Personal", en: "Personal Profile" },
+    education: { id: "Pendidikan", en: "Education" },
+    skills: { id: "Keahlian Teknis", en: "Technical Skills" },
+    experience: { id: "Pengalaman Kerja", en: "Work Experience" },
+    projects: { id: "Proyek Mandiri", en: "Independent Projects" },
+    certifications: { id: "Sertifikat & Pelatihan", en: "Certifications & Training" },
+    contact: { id: "Kontak", en: "Contact" },
+  },
+  atsHeadings: {
+    profile: { id: "PROFIL PERSONAL", en: "PERSONAL PROFILE" },
+    skills: { id: "KEAHLIHAN TEKNIS", en: "TECHNICAL SKILLS" },
+    experience: { id: "PENGALAMAN KERJA", en: "WORK EXPERIENCE" },
+    projects: { id: "PROYEK MANDIRI", en: "INDEPENDENT PROJECTS" },
+    certifications: { id: "SERTIFIKAT & PELATIHAN", en: "CERTIFICATIONS & TRAINING" },
   },
   projectFilters: {
-    all: { id: "Semua (8)", en: "All (8)" },
+    all: { id: "Semua", en: "All" },
     enterprise: { id: "Enterprise & API", en: "Enterprise & API" },
     pos: { id: "POS & Ritel", en: "POS & Retail" },
     academic: { id: "Akademik & Islami", en: "Academic & Islamic" },

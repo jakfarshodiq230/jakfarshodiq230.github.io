@@ -6,6 +6,21 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan
 
 ---
 
+## [1.2.0] — 2026-12-04
+
+### Diubah (Changed)
+- **Redesign UI/UX Editorial Non-AI**: Mengubah total desain antarmuka menjadi gaya tipografi Swiss Editorial (`Source Serif 4` + `Inter` + `IBM Plex Mono`, latar ivory `#FAF9F6` / matte charcoal `#121316`) dengan layout dua kolom rapi (judul section di kiri, konten di kanan). Menghapus seluruh elemen klise AI (*badge pill* di setiap judul, kartu terminal `engineer-profile.json`, dot berkedip, kartu statistik 4 kotak, kotak ikon pastel, dan banner CTA besar).
+- **Single Source of Truth untuk Website, Cetak CV, & Download PDF**: Menambahkan `extraSections` di `src/data/cv.ts` yang mendukung 4 format dinamis (`bullets`, `paragraph`, `keyValue`, `entries`). Setiap penambahan data/format baru otomatis ikut tampil di Web, Cetak CV, dan file PDF ATS yang diunduh.
+
+### Ditambahkan (Added)
+- **Generator PDF ATS Otomatis (`src/lib/generateAtsPdf.ts`)**: Menggunakan `jspdf` untuk menghasilkan file PDF teks vektor (A4, font Times, garis horizontal tegas per section, tanggal rata kanan) yang sesuai 1:1 dengan format `JAKFAR SHODIQ_CV ATS_PKU.pdf` secara otomatis mengikuti bahasa aktif (`ID` / `EN`) dan seluruh data terbaru di `src/data/cv.ts`.
+- **Komponen Cetak CV Format ATS (`src/components/AtsResumeDocument.tsx`)**: Layout `@media print` khusus yang tersembunyi di layar namun tampil persis seperti format CV ATS PDF saat tombol **Cetak CV** diklik.
+
+### Dihapus (Removed)
+- `src/components/HeroSection.tsx` dan `src/components/BrandIcons.tsx` (digantikan oleh header editorial minimalis di `PortfolioClient.tsx`).
+
+---
+
 ## [1.1.0] — 2026-12-04
 
 ### Diubah (Changed)
