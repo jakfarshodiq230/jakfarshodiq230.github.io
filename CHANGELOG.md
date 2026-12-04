@@ -6,6 +6,13 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan
 
 ---
 
+## [1.4.7] — 2026-12-04
+
+### Diubah (Changed)
+- **Kontras Indikator Aktif Switcher Bahasa (`ID` / `EN`)**: Memperjelas tombol bahasa yang sedang aktif pada navbar (`src/components/Navbar.tsx`) dengan warna solid biru (`bg-blue-700 text-white` di Light Mode dan `bg-blue-600 text-white` di Dark Mode) agar status aktif langsung terlihat jelas.
+
+---
+
 ## [1.4.6] — 2026-12-04
 
 ### Diubah (Changed)

@@ -115,17 +115,17 @@ export default function Navbar({
         <div className="flex items-center gap-2">
           {/* Segmented ID / EN */}
           <div
-            className="flex items-center rounded-lg border border-slate-200/90 bg-slate-100/80 p-0.5 text-[11px] font-semibold dark:border-white/[0.08] dark:bg-[#111827]"
+            className="flex items-center gap-0.5 rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-semibold dark:border-white/10 dark:bg-[#111827]"
             role="group"
             aria-label="Language switcher"
           >
             <button
               type="button"
               onClick={() => onToggleLocale("id")}
-              className={`cursor-pointer rounded-md px-2 py-1 font-mono transition-all ${
+              className={`cursor-pointer rounded-md px-2.5 py-1 font-mono transition-all ${
                 locale === "id"
-                  ? "bg-white text-slate-900 shadow-2xs dark:bg-slate-800 dark:text-white"
-                  : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                  ? "bg-blue-700 text-white shadow-xs dark:bg-blue-600 dark:text-white"
+                  : "text-slate-500 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-white"
               }`}
               aria-pressed={locale === "id"}
             >
@@ -134,10 +134,10 @@ export default function Navbar({
             <button
               type="button"
               onClick={() => onToggleLocale("en")}
-              className={`cursor-pointer rounded-md px-2 py-1 font-mono transition-all ${
+              className={`cursor-pointer rounded-md px-2.5 py-1 font-mono transition-all ${
                 locale === "en"
-                  ? "bg-white text-slate-900 shadow-2xs dark:bg-slate-800 dark:text-white"
-                  : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                  ? "bg-blue-700 text-white shadow-xs dark:bg-blue-600 dark:text-white"
+                  : "text-slate-500 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-white"
               }`}
               aria-pressed={locale === "en"}
             >
