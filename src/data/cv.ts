@@ -19,7 +19,7 @@ export interface ExperienceItem {
   }[];
 }
 
-export type ProjectCategory = "all" | "enterprise" | "pos" | "academic" | "ai";
+export type ProjectCategory = "all" | "enterprise" | "mobile" | "pos" | "academic" | "ai";
 
 export interface ProjectItem {
   id: string;
@@ -161,6 +161,10 @@ export const skillGroups: SkillGroup[] = [
       {
         label: { id: "Front-End", en: "Front-End" },
         items: ["Vue.js", "React.js", "Next.js", "Bootstrap"],
+      },
+      {
+        label: { id: "Mobile", en: "Mobile" },
+        items: ["React Native (Android APK)"],
       },
     ],
   },
@@ -626,6 +630,21 @@ export const experiences: ExperienceItem[] = [
 
 export const projects: ProjectItem[] = [
   {
+    id: "hris-react-native",
+    title: {
+      id: "Aplikasi Mobile HRIS Karyawan (Android — React Native)",
+      en: "Employee HRIS Mobile App (Android — React Native)",
+    },
+    category: "mobile",
+    summary: {
+      id: "Pengembangan aplikasi mobile Android (APK) Human Resource Information System (HRIS) karyawan berbasis React Native yang terintegrasi dengan RESTful API backend untuk manajemen kehadiran/absensi, data karyawan, pengajuan izin/cuti, serta pemantauan aktivitas kerja secara real-time.",
+      en: "Development of an Android (APK) Human Resource Information System (HRIS) employee mobile app built with React Native and connected to backend RESTful APIs for attendance tracking, employee management, leave requests, and real-time activity monitoring.",
+    },
+    tech: ["React Native", "Android (APK)", "JavaScript", "TypeScript", "RESTful API", "GitHub Actions"],
+    repoUrl: "https://github.com/jakfarshodiq230/hris-karyawan-react-native",
+    isPrivateRepo: true,
+  },
+  {
     id: "odoo-msm",
     title: {
       id: "Sistem ERP Manajemen Usaha Mandiri (MSM — Odoo)",
@@ -879,6 +898,7 @@ export const uiCopy = {
   projectFilters: {
     all: { id: "Semua", en: "All" },
     enterprise: { id: "Enterprise & API", en: "Enterprise & API" },
+    mobile: { id: "Mobile (Android)", en: "Mobile (Android)" },
     pos: { id: "POS & Ritel", en: "POS & Retail" },
     academic: { id: "Akademik & Islami", en: "Academic & Islamic" },
     ai: { id: "AI & Data", en: "AI & Data" },

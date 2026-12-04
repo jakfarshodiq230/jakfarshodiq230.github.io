@@ -6,6 +6,15 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan
 
 ---
 
+## [1.4.4] — 2026-12-04
+
+### Ditambahkan (Added)
+- **Proyek Mobile Android React Native — HRIS Karyawan**:
+  - Menambahkan proyek **Aplikasi Mobile HRIS Karyawan (Android — React Native)** (`jakfarshodiq230/hris-karyawan-react-native`, Private Repo) pada `projects` di `src/data/cv.ts` — otomatis tampil di Website, Cetak CV, dan Download PDF ATS.
+  - Menambahkan sub-kategori **Mobile (`React Native (Android APK)`)** pada *Framework & Library*, filter kategori **Mobile (Android)** di section Proyek Mandiri, serta `React Native` pada kartu Ringkasan Profil.
+
+---
+
 ## [1.4.3] — 2026-12-04
 
 ### Ditambahkan (Added)

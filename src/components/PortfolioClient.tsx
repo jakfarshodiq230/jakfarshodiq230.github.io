@@ -53,6 +53,7 @@ const SOCIAL_ACCENT: Record<SocialPlatform, string> = {
 const projectCategories: ProjectCategory[] = [
   "all",
   "enterprise",
+  "mobile",
   "pos",
   "academic",
   "ai",
@@ -303,11 +304,11 @@ export default function PortfolioClient() {
                         "Golang",
                         "Laravel",
                         "Odoo ERP",
+                        "React Native",
                         "Python",
                         "Vue.js",
                         "Next.js",
                         "GitHub Actions",
-                        "CI/CD",
                         "Docker",
                         "Remote VPS",
                       ].map((t) => (
