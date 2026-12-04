@@ -6,6 +6,17 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan
 
 ---
 
+## [1.4.1] — 2026-12-04
+
+### Diubah (Changed)
+- **Penambahan Keahlian & Pengalaman GitHub Actions, CI/CD, serta Remote Server VPS**:
+  - Memperbarui Profil Personal (ID & EN) untuk menegaskan pengalaman otomasi **GitHub Actions (CI/CD)**, **Docker**, dan administrasi **Remote Server VPS**.
+  - Menambahkan kategori khusus **DevOps, CI/CD & Infrastruktur Server** pada `skillGroups` (`GitHub Actions (CI/CD)`, `CI/CD Pipeline Automation`, `Remote Server VPS (Linux / SSH)`, `Docker & Container Deployment`, `Nginx / Apache Reverse Proxy`, `Cloudflare`, `GitHub / GitLab`, `AWS S3 / Cloud Bucket Storage`) serta memperbarui `Kompetensi Inti`.
+  - Memperjelas implementasi **GitHub Actions (CI/CD)** dan **Remote Server VPS** pada pengalaman kerja (UIB, Pemerintah Kota Pekanbaru, Akbid Sempena Negeri), proyek mandiri (POS Spare Part Mobil & POS Optik), dan kartu Ringkasan Profil.
+  - Otomatis tersinkron ke tampilan Website, Cetak CV (`AtsResumeDocument`), dan Download PDF ATS (`generateAtsPdf`).
+
+---
+
 ## [1.4.0] — 2026-12-04
 
 ### Diubah (Changed)

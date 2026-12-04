@@ -101,8 +101,8 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/jakfarshodiq230",
   linkedinDisplay: "www.linkedin.com/in/jakfarshodiq230",
   summary: {
-    id: "Lulusan S1 Teknik Informatika Universitas Islam Riau (IPK 3.51) dengan pengalaman lebih dari 6 tahun sebagai Full Stack Software Engineer. Terampil merancang, mengembangkan, dan mengintegrasikan sistem perangkat lunak skala enterprise dan pelayanan publik menggunakan Golang, Laravel, Python, dan Vue.js. Memiliki rekam jejak kuat dalam arsitektur Microservices, RESTful API Integration, High-Throughput Database Management, serta otentikasi terpusat berbasis Microsoft LDAP maupun OAuth / Social Auth.",
-    en: "Informatics Engineering graduate from Universitas Islam Riau (GPA 3.51) with over 6 years of experience as a Full Stack Software Engineer. Skilled in designing, developing, and integrating enterprise-scale and public service software systems using Golang, Laravel, Python, and Vue.js. Strong track record in Microservices architecture, RESTful API Integration, High-Throughput Database Management, and centralized authentication via Microsoft LDAP as well as OAuth / Social Auth.",
+    id: "Lulusan S1 Teknik Informatika Universitas Islam Riau (IPK 3.51) dengan pengalaman lebih dari 6 tahun sebagai Full Stack Software Engineer. Terampil merancang, mengembangkan, dan mengintegrasikan sistem perangkat lunak skala enterprise dan pelayanan publik menggunakan Golang, Laravel, Python, dan Vue.js. Memiliki rekam jejak kuat dalam arsitektur Microservices, RESTful API Integration, High-Throughput Database Management, otentikasi terpusat berbasis Microsoft LDAP maupun OAuth / Social Auth, serta otomasi deployment CI/CD (GitHub Actions), Docker, dan administrasi Remote Server VPS.",
+    en: "Informatics Engineering graduate from Universitas Islam Riau (GPA 3.51) with over 6 years of experience as a Full Stack Software Engineer. Skilled in designing, developing, and integrating enterprise-scale and public service software systems using Golang, Laravel, Python, and Vue.js. Strong track record in Microservices architecture, RESTful API Integration, High-Throughput Database Management, centralized authentication via Microsoft LDAP and OAuth / Social Auth, as well as automated CI/CD pipelines (GitHub Actions), Docker containerization, and Remote VPS Server administration.",
   },
   education: {
     degree: {
@@ -176,25 +176,38 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    id: "devops",
+    title: {
+      id: "DevOps, CI/CD & Infrastruktur Server",
+      en: "DevOps, CI/CD & Server Infrastructure",
+    },
+    items: [
+      "GitHub Actions (CI/CD)",
+      "CI/CD Pipeline Automation",
+      "Remote Server VPS (Linux / SSH)",
+      "Docker & Container Deployment",
+      "Nginx / Apache Reverse Proxy",
+      "Cloudflare (DNS, Proxy & SSL)",
+      "GitHub / GitLab",
+      "AWS S3 / Cloud Bucket Storage",
+    ],
+  },
+  {
     id: "tools",
     title: {
       id: "Tools, Sistem & Aplikasi Akademik",
-      en: "Tools, DevOps & Academic Systems",
+      en: "Tools & Academic Systems",
     },
     items: [
-      "GitHub / GitLab",
       "SLiMS (Senayan Library Management System)",
       "SISTER",
       "SIAKAD",
       "PIN Ijazah",
       "Tableau",
       "Jupyter Notebook / Scikit-Learn (NLP & Machine Learning)",
-      "Docker",
       "VS Code",
       "Bruno",
       "Postman",
-      "Nginx/Apache",
-      "AWS S3 / Cloud Bucket Storage",
     ],
   },
   {
@@ -207,6 +220,7 @@ export const skillGroups: SkillGroup[] = [
       "Full-Stack Web Development",
       "Back-End Core API Development",
       "Database Architecture & Optimization",
+      "CI/CD Automation (GitHub Actions) & Remote VPS Management",
       "System Debugging & Testing",
       "Digital Transformation & Automated Workflows",
     ],
@@ -232,7 +246,10 @@ export const experiences: ExperienceItem[] = [
       "MongoDB",
       "Redis",
       "Microsoft LDAP",
+      "GitHub Actions",
+      "CI/CD",
       "Docker",
+      "Remote Server VPS",
       "WS PDDIKTI",
     ],
     highlights: [
@@ -268,12 +285,12 @@ export const experiences: ExperienceItem[] = [
       },
       {
         title: {
-          id: "Otomasi CI/CD & Deployment",
-          en: "CI/CD Automation & Deployment",
+          id: "Otomasi CI/CD (GitHub Actions) & Deployment Remote Server VPS",
+          en: "CI/CD Automation (GitHub Actions) & Remote VPS Deployment",
         },
         description: {
-          id: "Mengimplementasikan CI/CD pipeline dan mengelola deployment aplikasi berbasis Docker container untuk mengotomatiskan proses rilis serta efisiensi distribusi server.",
-          en: "Implemented CI/CD pipelines and managed Docker container deployments to automate release cycles and streamline server distribution.",
+          id: "Mengimplementasikan CI/CD pipeline berbasis GitHub Actions serta mengelola deployment aplikasi menggunakan Docker container dan administrasi Remote Server VPS (Linux/SSH & Nginx) untuk mengotomatiskan proses rilis dan efisiensi distribusi server.",
+          en: "Implemented GitHub Actions CI/CD pipelines and managed containerized Docker deployments on Remote Linux VPS servers (SSH & Nginx) to automate releases and optimize server distribution.",
         },
       },
       {
@@ -298,7 +315,7 @@ export const experiences: ExperienceItem[] = [
     period: "2024 – 2025",
     type: { id: "Project-Based", en: "Project-Based" },
     location: "Pekanbaru",
-    tech: ["Laravel", "React.js", "Python", "RESTful API", "CI/CD", "MySQL"],
+    tech: ["Laravel", "React.js", "Python", "RESTful API", "GitHub Actions", "CI/CD", "Remote Server VPS", "MySQL"],
     highlights: [
       {
         title: {
@@ -312,12 +329,12 @@ export const experiences: ExperienceItem[] = [
       },
       {
         title: {
-          id: "Arsitektur API & Otomasi CI/CD",
-          en: "API Architecture & CI/CD Automation",
+          id: "Arsitektur API, Otomasi CI/CD & Deployment Server",
+          en: "API Architecture, CI/CD Automation & Server Deployment",
         },
         description: {
-          id: "Merancang skema basis data relasional, membangun RESTful API, serta menyusun alur pengujian dan pembaruan kode otomatis melalui CI/CD pipeline untuk menjamin integritas data antar-modul.",
-          en: "Designed relational database schemas, built RESTful APIs, and configured automated testing and deployment pipelines via CI/CD to maintain cross-module data integrity.",
+          id: "Merancang skema basis data relasional, membangun RESTful API, serta menyusun alur pengujian dan deployment otomatis melalui GitHub Actions (CI/CD) ke Remote Server VPS guna menjamin integritas data dan stabilitas rilis antar-modul.",
+          en: "Designed relational database schemas, built RESTful APIs, and configured automated testing and deployment via GitHub Actions (CI/CD) to Remote VPS servers to ensure data integrity and reliable releases.",
         },
       },
       {
@@ -384,12 +401,12 @@ export const experiences: ExperienceItem[] = [
       },
       {
         title: {
-          id: "Manajemen CI/CD & Infrastruktur Server",
-          en: "CI/CD & Server Infrastructure Management",
+          id: "Manajemen CI/CD & Infrastruktur Remote Server / VPS",
+          en: "CI/CD & Remote Server / VPS Infrastructure Management",
         },
         description: {
-          id: "Mengelola administrasi server kampus, mengimplementasikan otomatisasi pemeliharaan kode (CI/CD), pemeliharaan basis data (MySQL), serta prosedur backup dan keamanan jaringan.",
-          en: "Managed campus server administration, automated code maintenance (CI/CD), MySQL database maintenance, backup procedures, and network security.",
+          id: "Mengelola administrasi server kampus dan Remote Server VPS (Linux/SSH), mengimplementasikan otomatisasi pemeliharaan kode (CI/CD), pemeliharaan basis data (MySQL), serta prosedur backup dan keamanan jaringan.",
+          en: "Managed campus servers and Remote VPS infrastructure (Linux/SSH), automated code maintenance (CI/CD), MySQL database administration, backup routines, and network security.",
         },
       },
       {
@@ -597,10 +614,10 @@ export const projects: ProjectItem[] = [
     },
     category: "pos",
     summary: {
-      id: "Merancang dan membangun aplikasi POS berbasis web untuk operasional ritel spare part, mencakup manajemen transaksi penjualan, pencatatan Purchase Order (PO), Goods Receipt (GR), supplier, pengontrolan stok inventaris real-time, serta rekapitulasi laporan keuangan harian.",
-      en: "Designed and built a web-based POS for automotive spare parts retail covering sales transactions, Purchase Orders (PO), Goods Receipts (GR), supplier records, real-time inventory control, and daily financial reporting.",
+      id: "Merancang dan membangun aplikasi POS berbasis web untuk operasional ritel spare part, mencakup manajemen transaksi penjualan, pencatatan Purchase Order (PO), Goods Receipt (GR), supplier, pengontrolan stok inventaris real-time, rekapitulasi laporan keuangan harian, serta deployment otomatis via GitHub Actions (CI/CD) ke Remote Server VPS dengan Docker & Cloudflare.",
+      en: "Designed and built a web-based POS for automotive spare parts retail covering sales transactions, Purchase Orders (PO), Goods Receipts (GR), supplier records, real-time inventory control, daily financial reporting, and automated CI/CD deployment via GitHub Actions to a Remote VPS server with Docker & Cloudflare.",
     },
-    tech: ["PHP", "Laravel", "Vue.js", "JavaScript", "Bootstrap", "MySQL", "Docker", "VPS", "Cloudflare"],
+    tech: ["PHP", "Laravel", "Vue.js", "JavaScript", "Bootstrap", "MySQL", "GitHub Actions", "CI/CD", "Docker", "Remote Server VPS", "Cloudflare"],
   },
   {
     id: "pos-optik",
@@ -610,10 +627,10 @@ export const projects: ProjectItem[] = [
     },
     category: "pos",
     summary: {
-      id: "Merancang dan membangun aplikasi POS berbasis web untuk operasional ritel optik, mencakup manajemen transaksi penjualan, pencatatan resep kacamata/lensa pelanggan, pengontrolan stok inventaris real-time, serta rekapitulasi laporan keuangan harian.",
-      en: "Designed and built a web-based POS for optical retail stores covering sales transactions, customer lens/eyewear prescriptions, real-time inventory tracking, and daily financial recaps.",
+      id: "Merancang dan membangun aplikasi POS berbasis web untuk operasional ritel optik, mencakup manajemen transaksi penjualan, pencatatan resep kacamata/lensa pelanggan, pengontrolan stok inventaris real-time, rekapitulasi laporan keuangan harian, serta dikelola pada Remote Server VPS dengan otomasi CI/CD (GitHub Actions), Docker, dan Cloudflare.",
+      en: "Designed and built a web-based POS for optical retail stores covering sales transactions, customer lens/eyewear prescriptions, real-time inventory tracking, daily financial recaps, and automated GitHub Actions (CI/CD) deployment on a Remote VPS server with Docker and Cloudflare.",
     },
-    tech: ["PHP", "Laravel", "JavaScript", "Bootstrap", "MySQL", "Docker", "VPS", "Cloudflare"],
+    tech: ["PHP", "Laravel", "JavaScript", "Bootstrap", "MySQL", "GitHub Actions", "CI/CD", "Docker", "Remote Server VPS", "Cloudflare"],
   },
   {
     id: "ws-pddikti",

@@ -285,9 +285,11 @@ export default function PortfolioClient() {
                         "Python",
                         "Vue.js",
                         "Next.js",
+                        "GitHub Actions",
+                        "CI/CD",
                         "Docker",
+                        "Remote VPS",
                         "LDAP",
-                        "Redis",
                       ].map((t) => (
                         <span
                           key={t}
