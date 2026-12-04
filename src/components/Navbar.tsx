@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Download, Menu, Moon, Printer, Sun, X } from "lucide-react";
 import { Locale, profile, uiCopy } from "@/data/cv";
 
@@ -14,12 +14,12 @@ interface NavbarProps {
 }
 
 const navLinks = [
-  { href: "#profile", key: "profile" as const },
-  { href: "#experience", key: "experience" as const },
-  { href: "#projects", key: "projects" as const },
-  { href: "#github", key: "github" as const },
-  { href: "#skills", key: "skills" as const },
-  { href: "#contact", key: "contact" as const },
+  { id: "profile", href: "#profile", key: "profile" as const },
+  { id: "experience", href: "#experience", key: "experience" as const },
+  { id: "projects", href: "#projects", key: "projects" as const },
+  { id: "github", href: "#github", key: "github" as const },
+  { id: "skills", href: "#skills", key: "skills" as const },
+  { id: "contact", href: "#contact", key: "contact" as const },
 ];
 
 export default function Navbar({
@@ -31,59 +31,113 @@ export default function Navbar({
   isGeneratingPdf,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("profile");
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = navLinks
+      .map((l) => document.getElementById(l.id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-20% 0px -60% 0px", threshold: [0.1, 0.25, 0.5] }
+    );
+
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-[#FAF9F6]/90 backdrop-blur-md print:hidden dark:border-zinc-800/90 dark:bg-[#121316]/90">
-      <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-5 sm:px-8">
-        {/* Quiet text brand */}
-        <a
-          href="#top"
-          className="font-serif text-base font-semibold tracking-tight text-zinc-900 transition-opacity hover:opacity-75 dark:text-zinc-100"
-        >
-          {profile.name}
+    <header
+      className={`sticky top-0 z-40 transition-all duration-200 print:hidden ${
+        scrolled
+          ? "border-b border-slate-200/80 bg-white/85 shadow-[0_1px_12px_rgba(15,23,42,0.04)] backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#0B0F17]/85 dark:shadow-none"
+          : "border-b border-transparent bg-[#F5F7FA]/80 backdrop-blur-md dark:bg-[#0B0F17]/80"
+      }`}
+    >
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+        {/* Clean executive brand mark */}
+        <a href="#top" className="group flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F172A] text-xs font-bold tracking-tight text-white transition-colors group-hover:bg-blue-700 dark:bg-white dark:text-[#0B0F17] dark:group-hover:bg-blue-400">
+            JS
+          </span>
+          <div className="leading-tight">
+            <span className="block text-sm font-bold tracking-tight text-slate-900 dark:text-white">
+              {profile.name}
+            </span>
+            <span className="hidden text-[11px] text-slate-500 sm:block dark:text-slate-400">
+              Full Stack Software Engineer
+            </span>
+          </div>
         </a>
 
-        {/* Minimal text navigation */}
-        <nav className="hidden items-center gap-5 md:flex" aria-label="Primary">
-          {navLinks.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-[13px] text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
-            >
-              {uiCopy.nav[item.key][locale]}
-            </a>
-          ))}
+        {/* Modern Pill Navigation */}
+        <nav
+          className="hidden items-center gap-1 rounded-full border border-slate-200/80 bg-white/90 p-1 shadow-[0_1px_2px_rgba(15,23,42,0.03)] md:flex dark:border-white/[0.08] dark:bg-[#111827]/90"
+          aria-label="Primary"
+        >
+          {navLinks.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
+                  isActive
+                    ? "bg-[#0F172A] text-white shadow-2xs dark:bg-white dark:text-[#0B0F17]"
+                    : "text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+                }`}
+              >
+                {uiCopy.nav[item.key][locale]}
+              </a>
+            );
+          })}
         </nav>
 
-        {/* Subtle utility controls */}
-        <div className="flex items-center gap-3">
-          {/* Plain editorial ID / EN toggle */}
+        {/* Controls */}
+        <div className="flex items-center gap-2">
+          {/* Segmented ID / EN */}
           <div
-            className="flex items-center gap-1 font-mono text-xs"
+            className="flex items-center rounded-lg border border-slate-200/90 bg-slate-100/80 p-0.5 text-[11px] font-semibold dark:border-white/[0.08] dark:bg-[#111827]"
             role="group"
             aria-label="Language switcher"
           >
             <button
               type="button"
               onClick={() => onToggleLocale("id")}
-              className={`cursor-pointer px-1 py-0.5 transition-colors ${
+              className={`cursor-pointer rounded-md px-2 py-1 font-mono transition-all ${
                 locale === "id"
-                  ? "font-medium text-zinc-950 underline underline-offset-4 dark:text-zinc-100"
-                  : "text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-300"
+                  ? "bg-white text-slate-900 shadow-2xs dark:bg-slate-800 dark:text-white"
+                  : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
               aria-pressed={locale === "id"}
             >
               ID
             </button>
-            <span className="text-zinc-300 dark:text-zinc-700">/</span>
             <button
               type="button"
               onClick={() => onToggleLocale("en")}
-              className={`cursor-pointer px-1 py-0.5 transition-colors ${
+              className={`cursor-pointer rounded-md px-2 py-1 font-mono transition-all ${
                 locale === "en"
-                  ? "font-medium text-zinc-950 underline underline-offset-4 dark:text-zinc-100"
-                  : "text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-300"
+                  ? "bg-white text-slate-900 shadow-2xs dark:bg-slate-800 dark:text-white"
+                  : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               }`}
               aria-pressed={locale === "en"}
             >
@@ -91,13 +145,11 @@ export default function Navbar({
             </button>
           </div>
 
-          <span className="h-3.5 w-px bg-zinc-200 dark:bg-zinc-800" />
-
-          {/* Theme toggle */}
+          {/* Theme Toggle */}
           <button
             type="button"
             onClick={onToggleTheme}
-            className="cursor-pointer p-1 text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-200/90 bg-white text-slate-600 transition-colors hover:border-slate-300 hover:text-slate-950 dark:border-white/[0.08] dark:bg-[#111827] dark:text-slate-300 dark:hover:border-white/20 dark:hover:text-white"
             aria-label={
               theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
             }
@@ -106,31 +158,29 @@ export default function Navbar({
             }
           >
             {theme === "dark" ? (
-              <Sun className="h-4 w-4" />
+              <Sun className="h-3.5 w-3.5" />
             ) : (
-              <Moon className="h-4 w-4" />
+              <Moon className="h-3.5 w-3.5" />
             )}
           </button>
 
-          {/* Compact Download PDF button */}
+          {/* Primary Download PDF */}
           <button
             type="button"
             onClick={onDownloadPdf}
             disabled={isGeneratingPdf}
-            className="hidden cursor-pointer items-center gap-1.5 rounded-md border border-zinc-300 bg-white px-2.5 py-1 text-xs font-medium text-zinc-800 transition-colors hover:border-zinc-900 hover:text-zinc-950 disabled:opacity-60 sm:inline-flex dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-400 dark:hover:text-white"
+            className="hidden cursor-pointer items-center gap-1.5 rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-blue-800 disabled:opacity-60 sm:inline-flex dark:bg-blue-600 dark:hover:bg-blue-500"
           >
             <Download className="h-3.5 w-3.5" />
-            <span>
-              {isGeneratingPdf ? "..." : "PDF"}
-            </span>
+            <span>{isGeneratingPdf ? "..." : "CV PDF"}</span>
           </button>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Trigger */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="cursor-pointer p-1 text-zinc-600 md:hidden dark:text-zinc-300"
-            aria-label="Toggle menu"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 md:hidden dark:border-white/[0.08] dark:bg-[#111827] dark:text-slate-200"
+            aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
             {mobileOpen ? (
@@ -142,28 +192,32 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu Drawer */}
       {mobileOpen && (
-        <div className="border-t border-zinc-200 bg-[#FAF9F6] px-5 py-4 md:hidden dark:border-zinc-800 dark:bg-[#121316]">
-          <nav className="flex flex-col gap-2.5" aria-label="Mobile navigation">
+        <div className="border-t border-slate-200 bg-white px-5 py-4 md:hidden dark:border-white/[0.08] dark:bg-[#111827]">
+          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {navLinks.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="text-sm text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
+                className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                  activeSection === item.id
+                    ? "bg-slate-100 text-slate-950 dark:bg-white/[0.08] dark:text-white"
+                    : "text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-white/[0.04]"
+                }`}
               >
                 {uiCopy.nav[item.key][locale]}
               </a>
             ))}
-            <div className="mt-2 flex gap-2 border-t border-zinc-200 pt-3 dark:border-zinc-800">
+            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-200 pt-3 dark:border-white/[0.08]">
               <button
                 type="button"
                 onClick={() => {
                   setMobileOpen(false);
                   onDownloadPdf();
                 }}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white dark:bg-zinc-100 dark:text-zinc-950"
+                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-blue-700 px-3 py-2 text-xs font-semibold text-white"
               >
                 <Download className="h-3.5 w-3.5" />
                 {uiCopy.actions.downloadPdf[locale]}
@@ -174,7 +228,7 @@ export default function Navbar({
                   setMobileOpen(false);
                   window.print();
                 }}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:text-zinc-200"
+                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 dark:border-white/15 dark:text-slate-200"
               >
                 <Printer className="h-3.5 w-3.5" />
                 {uiCopy.actions.printCv[locale]}

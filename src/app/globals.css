@@ -3,21 +3,29 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
-  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 5rem;
   }
 
   body {
     font-family: var(--font-sans);
-    @apply bg-[#FAF9F6] text-[#18181B] antialiased selection:bg-zinc-900/10 selection:text-zinc-900 dark:bg-[#121316] dark:text-[#EDEDEF] dark:selection:bg-zinc-100/15 dark:selection:text-white;
+    @apply bg-[#F5F7FA] text-[#0F172A] antialiased selection:bg-blue-600/15 selection:text-blue-900 dark:bg-[#0B0F17] dark:text-[#F1F5F9] dark:selection:bg-blue-400/20 dark:selection:text-blue-100;
   }
+}
+
+/* Modern subtle elevation card utility */
+.surface-card {
+  @apply rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.03)] transition-colors dark:border-white/[0.08] dark:bg-[#111827] dark:shadow-none;
+}
+
+.surface-card-interactive {
+  @apply rounded-2xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_4px_16px_rgba(15,23,42,0.03)] transition-all duration-200 hover:border-slate-300 hover:shadow-[0_4px_20px_rgba(15,23,42,0.06)] dark:border-white/[0.08] dark:bg-[#111827] dark:shadow-none dark:hover:border-white/[0.16] dark:hover:bg-[#141D2E];
 }
 
 /* Exact ATS Resume Print Stylesheet — matches JAKFAR SHODIQ_CV ATS_PKU.pdf */

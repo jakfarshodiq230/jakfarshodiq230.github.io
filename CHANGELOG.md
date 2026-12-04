@@ -6,6 +6,19 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan
 
 ---
 
+## [1.4.0] — 2026-12-04
+
+### Diubah (Changed)
+- **Upgrade UI/UX Modern & Profesional (Executive Tech Design)**:
+  - Menggunakan tipografi modern `Plus Jakarta Sans` + `JetBrains Mono` dengan hierarki visual tegas dan spasi lega (`max-w-6xl`).
+  - Memperbarui palet permukaan ke *Cool Architectural Neutral* (`#F5F7FA` / kartu putih berelevasi halus di Light Mode, `#0B0F17` / `#111827` dengan border hairline di Dark Mode).
+  - Menambahkan **Navbar Glass modern dengan scroll-spy otomatis** (pill indikator aktif yang mengikuti posisi baca).
+  - Menambahkan **Kartu Ringkasan Eksekutif (Executive Summary)** untuk HRD di samping profil utama (Peran terbaru, Pendidikan & IPK, Teknologi utama, serta ringkasan kontribusi GitHub 12 bulan terakhir).
+  - Menyempurnakan tampilan Pengalaman Kerja (kartu 2-kolom dengan indikator kronologi), Proyek Mandiri (segmented control filter + grid 2 kolom), Aktivitas GitHub, Keahlian Teknis (3 kolom terstruktur), dan Kontak (4 kartu interaktif).
+  - Format **Cetak CV** & **Download PDF (ATS)** tetap 100% identik dengan CV PDF ATS dan otomatis sinkron dengan `src/data/cv.ts` serta `extraSections`.
+
+---
+
 ## [1.3.0] — 2026-12-04
 
 ### Ditambahkan (Added)
