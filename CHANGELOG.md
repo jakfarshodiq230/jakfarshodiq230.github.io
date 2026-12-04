@@ -6,6 +6,13 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan
 
 ---
 
+## [1.5.3] — 2026-12-04
+
+### Diubah (Changed)
+- **Tipografi Profesional Enterprise (`IBM Plex Sans` + `IBM Plex Mono`)**: Mengganti pasangan font `Plus Jakarta Sans` + `JetBrains Mono` menjadi **IBM Plex Sans** dan **IBM Plex Mono** (`src/app/layout.tsx`, `src/app/globals.css`) untuk karakter visual yang lebih matang, tegas, dan tidak generik.
+
+---
+
 ## [1.5.2] — 2026-12-04
 
 ### Diubah (Changed)
