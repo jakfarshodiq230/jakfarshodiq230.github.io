@@ -630,6 +630,21 @@ export const experiences: ExperienceItem[] = [
 
 export const projects: ProjectItem[] = [
   {
+    id: "manajement-barang-pos",
+    title: {
+      id: "Sistem Manajemen Barang & POS Terpadu (Personalia, Keuangan, Gudang & Kasir)",
+      en: "Integrated Inventory & POS Management System (HR, Finance, Warehouse & Cashier)",
+    },
+    category: "pos",
+    summary: {
+      id: "Merancang dan membangun sistem operasional usaha terintegrasi berbasis web yang mencakup modul Personalia (HR), Keuangan & pembukuan arus kas, Manajemen Gudang & kontrol stok barang, transaksi Kasir (Point of Sale), manajemen hak akses pengguna, serta pelaporan bisnis terpusat.",
+      en: "Designed and built an integrated web-based business operations platform encompassing Personnel/HR, Finance & cash-flow bookkeeping, Warehouse & stock control, Point of Sale (Cashier) transactions, role-based access control, and centralized business reporting.",
+    },
+    tech: ["PHP", "Laravel", "JavaScript", "MySQL", "RESTful API", "Docker", "GitHub Actions", "Remote Server VPS"],
+    repoUrl: "https://github.com/jakfarshodiq230/manajement-sistem-barang-dan-post",
+    isPrivateRepo: true,
+  },
+  {
     id: "hris-react-native",
     title: {
       id: "Aplikasi Mobile HRIS Karyawan (Android — React Native)",

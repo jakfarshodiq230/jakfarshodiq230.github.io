@@ -6,6 +6,14 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan
 
 ---
 
+## [1.4.5] — 2026-12-04
+
+### Ditambahkan (Added)
+- **Proyek Sistem Manajemen Barang & POS Terpadu (`manajement-sistem-barang-dan-post`)**:
+  - Menambahkan proyek terpadu modul **Personalia (HR), Keuangan, Gudang, dan Kasir (POS)** (`jakfarshodiq230/manajement-sistem-barang-dan-post`, Private Repo) pada `projects` di `src/data/cv.ts` — otomatis tampil di Website, Cetak CV, dan Download PDF ATS.
+
+---
+
 ## [1.4.4] — 2026-12-04
 
 ### Ditambahkan (Added)
