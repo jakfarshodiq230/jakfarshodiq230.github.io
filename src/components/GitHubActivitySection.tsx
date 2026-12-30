@@ -133,10 +133,10 @@ function localizeEntrySummary(entry: ActivityEntry, locale: Locale): string {
   }
   if (entry.type === "commits") {
     const repoCount = entry.repos.length || 1;
-    return `Membuat ${entry.count.toLocaleString("id-ID")} commit di ${repoCount} repositori publik`;
+    return `Membuat ${entry.count.toLocaleString("id-ID")} commit di ${repoCount} repositori`;
   }
   if (entry.type === "created_repo") {
-    return `Membuat ${entry.count} repositori publik baru`;
+    return `Membuat ${entry.count} repositori baru`;
   }
   if (entry.type === "pull_requests") {
     return `Membuka ${entry.count} pull request`;

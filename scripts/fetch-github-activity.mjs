@@ -234,6 +234,179 @@ async function fetchMonthContributionActivity(ym) {
   return entries;
 }
 
+async function fetchMonthViaGraphQL(token, ym) {
+  const { from, to } = getMonthDateRange(ym);
+  const query = `
+    query($login: String!, $from: DateTime!, $to: DateTime!) {
+      user(login: $login) {
+        contributionsCollection(from: $from, to: $to) {
+          totalCommitContributions
+          totalRepositoryContributions
+          totalPullRequestContributions
+          restrictedContributionsCount
+          commitContributionsByRepository(maxRepositories: 100) {
+            repository {
+              nameWithOwner
+              url
+            }
+            contributions {
+              totalCount
+            }
+          }
+          repositoryContributions(first: 100) {
+            nodes {
+              occurredAt
+              repository {
+                nameWithOwner
+                url
+                primaryLanguage {
+                  name
+                }
+              }
+            }
+          }
+          pullRequestContributionsByRepository(maxRepositories: 100) {
+            repository {
+              nameWithOwner
+              url
+            }
+            contributions {
+              totalCount
+            }
+          }
+        }
+      }
+    }
+  `;
+
+  const res = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+      "User-Agent": "jakfarshodiq-cv",
+    },
+    body: JSON.stringify({
+      query,
+      variables: {
+        login: USERNAME,
+        from: `${from}T00:00:00Z`,
+        to: `${to}T23:59:59Z`,
+      },
+    }),
+  });
+
+  if (!res.ok) {
+    throw new Error(`GraphQL month ${ym} HTTP ${res.status}`);
+  }
+  const json = await res.json();
+  if (json.errors || !json.data?.user) {
+    throw new Error(
+      `GraphQL month ${ym} error: ${JSON.stringify(json.errors || "no user")}`
+    );
+  }
+
+  const col = json.data.user.contributionsCollection;
+  const entries = [];
+
+  // 1. Commits
+  const commitRepos = (col.commitContributionsByRepository || [])
+    .filter((r) => r.contributions?.totalCount > 0)
+    .map((r) => ({
+      name: r.repository.nameWithOwner,
+      url: r.repository.url,
+      commits: r.contributions.totalCount,
+      language: null,
+      date: null,
+    }))
+    .sort((a, b) => (b.commits || 0) - (a.commits || 0));
+
+  const commitCount =
+    col.totalCommitContributions ||
+    commitRepos.reduce((sum, r) => sum + (r.commits || 0), 0);
+
+  if (commitCount > 0) {
+    const repoTotal = commitRepos.length || 1;
+    entries.push({
+      type: "commits",
+      summary: `Created ${commitCount} commit${commitCount === 1 ? "" : "s"} in ${repoTotal} repositor${repoTotal === 1 ? "y" : "ies"}`,
+      count: commitCount,
+      dateRange: null,
+      repos: commitRepos,
+    });
+  }
+
+  // 2. Created repositories
+  const createdNodes = col.repositoryContributions?.nodes || [];
+  const createdRepos = createdNodes.map((n) => {
+    const d = new Date(n.occurredAt);
+    const dateLabel = d.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC",
+    });
+    return {
+      name: n.repository.nameWithOwner,
+      url: n.repository.url,
+      commits: null,
+      language: n.repository.primaryLanguage?.name || null,
+      date: dateLabel,
+    };
+  });
+
+  const createdCount = col.totalRepositoryContributions || createdRepos.length;
+  if (createdCount > 0) {
+    entries.push({
+      type: "created_repo",
+      summary: `Created ${createdCount} repositor${createdCount === 1 ? "y" : "ies"}`,
+      count: createdCount,
+      dateRange: null,
+      repos: createdRepos,
+    });
+  }
+
+  // 3. Pull requests
+  const prRepos = (col.pullRequestContributionsByRepository || [])
+    .filter((r) => r.contributions?.totalCount > 0)
+    .map((r) => ({
+      name: r.repository.nameWithOwner,
+      url: r.repository.url,
+      commits: r.contributions.totalCount,
+      language: null,
+      date: null,
+    }))
+    .sort((a, b) => (b.commits || 0) - (a.commits || 0));
+
+  const prCount =
+    col.totalPullRequestContributions ||
+    prRepos.reduce((sum, r) => sum + (r.commits || 0), 0);
+
+  if (prCount > 0) {
+    const repoTotal = prRepos.length || 1;
+    entries.push({
+      type: "pull_requests",
+      summary: `Opened ${prCount} pull request${prCount === 1 ? "" : "s"} in ${repoTotal} repositor${repoTotal === 1 ? "y" : "ies"}`,
+      count: prCount,
+      dateRange: null,
+      repos: prRepos,
+    });
+  }
+
+  // 4. Restricted (private) contributions if token lacks private repo scope
+  if (col.restrictedContributionsCount > 0) {
+    const count = col.restrictedContributionsCount;
+    entries.push({
+      type: "private",
+      summary: `${count.toLocaleString("en-US")} contributions in private repositories`,
+      count,
+      dateRange: null,
+      repos: [],
+    });
+  }
+
+  return entries;
+}
+
 async function fetchViaGraphQL(token) {
   const query = `
     query($login: String!) {
@@ -295,7 +468,7 @@ async function fetchViaGraphQL(token) {
   const monthlySummary = buildMonthlySummary(days);
   const activityByMonth = [];
   for (const m of monthlySummary) {
-    const items = await fetchMonthContributionActivity(m.month);
+    const items = await fetchMonthViaGraphQL(token, m.month);
     activityByMonth.push({
       month: m.month,
       contributions: m.contributions,
