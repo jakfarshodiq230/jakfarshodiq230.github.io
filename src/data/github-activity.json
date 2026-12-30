@@ -2,157 +2,9 @@
   "username": "jakfarshodiq230",
   "profileUrl": "https://github.com/jakfarshodiq230",
   "source": "github-profile",
-  "syncedAt": "2026-12-04T04:06:48.090Z",
-  "totalContributions": 1448,
+  "syncedAt": "2026-12-30T02:12:10.472Z",
+  "totalContributions": 1696,
   "weeks": [
-    [
-      {
-        "date": "2025-11-30",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-01",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-02",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-03",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-04",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-05",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-06",
-        "count": 0,
-        "level": 0
-      }
-    ],
-    [
-      {
-        "date": "2025-12-07",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-08",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-09",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-10",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-11",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-12",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-13",
-        "count": 0,
-        "level": 0
-      }
-    ],
-    [
-      {
-        "date": "2025-12-14",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-15",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-16",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-17",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-18",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-19",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-20",
-        "count": 0,
-        "level": 0
-      }
-    ],
-    [
-      {
-        "date": "2025-12-21",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-22",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-23",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-24",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-25",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-26",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-27",
-        "count": 0,
-        "level": 0
-      }
-    ],
     [
       {
         "date": "2025-12-28",
@@ -1957,42 +1809,189 @@
       },
       {
         "date": "2026-12-04",
-        "count": 6,
+        "count": 24,
+        "level": 3
+      },
+      {
+        "date": "2026-12-05",
+        "count": 2,
+        "level": 1
+      }
+    ],
+    [
+      {
+        "date": "2026-12-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-08",
+        "count": 7,
         "level": 1
       },
+      {
+        "date": "2026-12-09",
+        "count": 34,
+        "level": 4
+      },
+      {
+        "date": "2026-12-10",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2026-12-11",
+        "count": 3,
+        "level": 1
+      },
+      {
+        "date": "2026-12-12",
+        "count": 0,
+        "level": 0
+      }
+    ],
+    [
+      {
+        "date": "2026-12-13",
+        "count": 20,
+        "level": 3
+      },
+      {
+        "date": "2026-12-14",
+        "count": 3,
+        "level": 1
+      },
+      {
+        "date": "2026-12-15",
+        "count": 1,
+        "level": 1
+      },
+      {
+        "date": "2026-12-16",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-12-17",
+        "count": 3,
+        "level": 1
+      },
+      {
+        "date": "2026-12-18",
+        "count": 3,
+        "level": 1
+      },
+      {
+        "date": "2026-12-19",
+        "count": 0,
+        "level": 0
+      }
+    ],
+    [
+      {
+        "date": "2026-12-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-25",
+        "count": 3,
+        "level": 1
+      },
+      {
+        "date": "2026-12-26",
+        "count": 0,
+        "level": 0
+      }
+    ],
+    [
+      {
+        "date": "2026-12-27",
+        "count": 100,
+        "level": 4
+      },
+      {
+        "date": "2026-12-28",
+        "count": 21,
+        "level": 3
+      },
+      {
+        "date": "2026-12-29",
+        "count": 3,
+        "level": 1
+      },
+      {
+        "date": "2026-12-30",
+        "count": 2,
+        "level": 1
+      },
+      null,
+      null,
       null
     ]
   ],
   "activityByMonth": [
     {
       "month": "2026-12",
-      "contributions": 25,
-      "activeDays": 3,
+      "contributions": 273,
+      "activeDays": 19,
       "items": [
         {
           "type": "commits",
-          "summary": "Created 10 commits in 3 repositories",
-          "count": 10,
+          "summary": "Created 72 commits in 4 repositories",
+          "count": 72,
           "dateRange": null,
           "repos": [
             {
+              "name": "jakfarshodiq230/sistem-pengelolaan-permintaan-aplikasi",
+              "url": "https://github.com/jakfarshodiq230/sistem-pengelolaan-permintaan-aplikasi",
+              "commits": 44,
+              "language": null,
+              "date": null
+            },
+            {
               "name": "jakfarshodiq230/jakfarshodiq230.github.io",
               "url": "https://github.com/jakfarshodiq230/jakfarshodiq230.github.io",
-              "commits": 4,
+              "commits": 19,
               "language": null,
               "date": null
             },
             {
               "name": "jakfarshodiq230/manajement_pos",
               "url": "https://github.com/jakfarshodiq230/manajement_pos",
-              "commits": 3,
+              "commits": 5,
               "language": null,
               "date": null
             },
             {
               "name": "DzakyJaki/E-Karyawan-PGRD",
               "url": "https://github.com/DzakyJaki/E-Karyawan-PGRD",
-              "commits": 3,
+              "commits": 4,
               "language": null,
               "date": null
             }
@@ -2000,10 +1999,17 @@
         },
         {
           "type": "created_repo",
-          "summary": "Created 2 repositories",
-          "count": 2,
+          "summary": "Created 3 repositories",
+          "count": 3,
           "dateRange": null,
           "repos": [
+            {
+              "name": "jakfarshodiq230/sistem-pengelolaan-permintaan-aplikasi",
+              "url": "https://github.com/jakfarshodiq230/sistem-pengelolaan-permintaan-aplikasi",
+              "commits": null,
+              "language": "Blade",
+              "date": "Dec 9"
+            },
             {
               "name": "jakfarshodiq230/jakfarshodiq230.github.io",
               "url": "https://github.com/jakfarshodiq230/jakfarshodiq230.github.io",
@@ -2022,9 +2028,9 @@
         },
         {
           "type": "private",
-          "summary": "13 contributions in private repositories",
-          "count": 13,
-          "dateRange": "Dec 2 – Dec 3",
+          "summary": "198 contributions in private repositories",
+          "count": 198,
+          "dateRange": "Dec 2 – Dec 30",
           "repos": []
         }
       ]
@@ -2112,6 +2118,104 @@
           "summary": "334 contributions in private repositories",
           "count": 334,
           "dateRange": "Sep 1 – Sep 30",
+          "repos": []
+        }
+      ]
+    },
+    {
+      "month": "2026-08",
+      "contributions": 166,
+      "activeDays": 23,
+      "items": [
+        {
+          "type": "private",
+          "summary": "166 contributions in private repositories",
+          "count": 166,
+          "dateRange": "Aug 3 – Aug 31",
+          "repos": []
+        }
+      ]
+    },
+    {
+      "month": "2026-07",
+      "contributions": 75,
+      "activeDays": 22,
+      "items": [
+        {
+          "type": "private",
+          "summary": "75 contributions in private repositories",
+          "count": 75,
+          "dateRange": "Jul 1 – Jul 31",
+          "repos": []
+        }
+      ]
+    },
+    {
+      "month": "2026-06",
+      "contributions": 145,
+      "activeDays": 19,
+      "items": [
+        {
+          "type": "private",
+          "summary": "145 contributions in private repositories",
+          "count": 145,
+          "dateRange": "Jun 2 – Jun 30",
+          "repos": []
+        }
+      ]
+    },
+    {
+      "month": "2026-05",
+      "contributions": 63,
+      "activeDays": 20,
+      "items": [
+        {
+          "type": "private",
+          "summary": "63 contributions in private repositories",
+          "count": 63,
+          "dateRange": "May 1 – May 26",
+          "repos": []
+        }
+      ]
+    },
+    {
+      "month": "2026-04",
+      "contributions": 82,
+      "activeDays": 22,
+      "items": [
+        {
+          "type": "private",
+          "summary": "82 contributions in private repositories",
+          "count": 82,
+          "dateRange": "Apr 1 – Apr 30",
+          "repos": []
+        }
+      ]
+    },
+    {
+      "month": "2026-03",
+      "contributions": 30,
+      "activeDays": 10,
+      "items": [
+        {
+          "type": "private",
+          "summary": "30 contributions in private repositories",
+          "count": 30,
+          "dateRange": "Mar 1 – Mar 31",
+          "repos": []
+        }
+      ]
+    },
+    {
+      "month": "2026-02",
+      "contributions": 8,
+      "activeDays": 4,
+      "items": [
+        {
+          "type": "private",
+          "summary": "8 contributions in private repositories",
+          "count": 8,
+          "dateRange": "Feb 9 – Feb 20",
           "repos": []
         }
       ]

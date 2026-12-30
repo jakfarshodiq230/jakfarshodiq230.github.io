@@ -50,8 +50,7 @@ function buildMonthlySummary(days) {
   }
   return [...byMonth.values()]
     .filter((m) => m.contributions > 0)
-    .sort((a, b) => b.month.localeCompare(a.month))
-    .slice(0, 6);
+    .sort((a, b) => b.month.localeCompare(a.month));
 }
 
 function groupDaysIntoWeeks(days) {
@@ -295,7 +294,7 @@ async function fetchViaGraphQL(token) {
 
   const monthlySummary = buildMonthlySummary(days);
   const activityByMonth = [];
-  for (const m of monthlySummary.slice(0, 4)) {
+  for (const m of monthlySummary) {
     const items = await fetchMonthContributionActivity(m.month);
     activityByMonth.push({
       month: m.month,
@@ -375,7 +374,7 @@ async function fetchViaPublicEndpoints() {
   const monthlySummary = buildMonthlySummary(days);
   const activityByMonth = [];
 
-  for (const m of monthlySummary.slice(0, 4)) {
+  for (const m of monthlySummary) {
     try {
       const items = await fetchMonthContributionActivity(m.month);
       activityByMonth.push({
